@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AdScale Media Industries — Performance marketing playbooks for Healthcare, Real Estate, D2C, NGO, Media, and Education brands across India.">
+<title>Industries | AdScale Media</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+/* ── INDUSTRIES PAGE EXTRAS ── */
+
+/* Hero pills */
+.ind-hero-pills {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:10px; margin-top:2.5rem;
+}
+.ind-hero-pill {
+  background:var(--bg-card); border:1px solid var(--border-card);
+  border-radius:var(--radius); padding:13px 16px;
+  display:flex; align-items:center; gap:10px;
+  font-family:var(--font-body); font-size:.84rem; font-weight:600;
+  color:var(--text-secondary); transition:var(--transition);
+}
+.ind-hero-pill:hover { border-color:var(--blue); color:var(--white); }
+
+/* Industry selector tabs section */
+.ind-selector { padding:80px 5%; background:var(--bg-deep); }
+.ind-selector-inner { max-width:1200px; margin:0 auto; }
+.ind-tabs { display:flex; gap:10px; flex-wrap:wrap; margin-top:44px; }
+.ind-tab {
+  display:flex; align-items:center; gap:9px; padding:11px 22px;
+  border-radius:100px; border:1px solid var(--border); background:var(--bg-card);
+  font-family:var(--font-body); font-size:.82rem; font-weight:600;
+  color:var(--text-muted); cursor:none; transition:var(--transition); white-space:nowrap;
+}
+.ind-tab:hover { border-color:var(--blue); color:var(--blue); }
+.ind-tab.active { background:var(--blue); border-color:var(--blue); color:var(--white); }
+
+/* Panel container */
+.ind-panel { display:none; }
+.ind-panel.active { display:block; }
+.ind-panel-inner {
+  max-width:1200px; margin:0 auto;
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:72px; align-items:start; padding-top:56px;
+}
+
+/* Panel text side */
+.ind-panel-num { font-family:var(--font-display); font-size:6rem; line-height:1; color:rgba(10,102,194,0.05); margin-bottom:-16px; display:block; }
+.ind-panel-icon  { font-size:3rem; margin-bottom:16px; display:block; }
+.ind-panel-title { font-family:var(--font-head); font-size:clamp(1.8rem,3.5vw,2.8rem); font-weight:800; color:var(--white); margin-bottom:14px; line-height:1.15; }
+.ind-panel-desc  { font-size:.9rem; color:var(--text-secondary); line-height:1.85; margin-bottom:24px; }
+
+.ind-panel-sub { font-family:var(--font-mono); font-size:.65rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--text-muted); margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+.ind-panel-sub::before { content:''; width:16px; height:1px; background:var(--orange); }
+.ind-panel-sub.blue::before { background:var(--blue); }
+
+.ind-list { display:flex; flex-direction:column; gap:9px; margin-bottom:22px; }
+.ind-list-item { display:flex; gap:10px; align-items:flex-start; font-size:.85rem; color:var(--text-secondary); line-height:1.6; }
+.ind-list-dot { width:6px; height:6px; border-radius:50%; flex-shrink:0; margin-top:7px; }
+.ind-list-dot.orange { background:var(--orange); }
+.ind-list-dot.blue   { background:var(--blue); }
+
+.ind-cta-bar { display:flex; gap:12px; flex-wrap:wrap; margin-top:24px; }
+
+/* Panel visual card (right side) */
+.ind-visual-card {
+  background:var(--bg-card); border:1px solid var(--border-card);
+  border-radius:var(--radius-xl); overflow:hidden;
+  box-shadow:var(--shadow-card); position:relative;
+}
+.ind-visual-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--blue),var(--orange)); }
+.ind-visual-img { height:220px; overflow:hidden; }
+.ind-visual-img img { width:100%; height:100%; object-fit:cover; filter:brightness(.6) saturate(1.2); transition:transform .6s; }
+.ind-visual-card:hover .ind-visual-img img { transform:scale(1.05); }
+.ind-visual-body { padding:24px; }
+.ind-metric-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-bottom:18px; }
+.ind-metric {
+  background:var(--bg-elevated); border:1px solid var(--border);
+  border-radius:var(--radius-sm); padding:14px 16px; text-align:center; transition:var(--transition);
+}
+.ind-metric:hover { border-color:var(--border-strong); }
+.ind-metric-val   { font-family:var(--font-display); font-size:1.7rem; color:var(--blue); line-height:1; margin-bottom:4px; letter-spacing:.02em; }
+.ind-metric-val.orange { color:var(--orange); }
+.ind-metric-label { font-family:var(--font-mono); font-size:.6rem; color:var(--text-muted); letter-spacing:.12em; text-transform:uppercase; }
+.ind-channels h5  { font-family:var(--font-mono); font-size:.62rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--text-muted); margin-bottom:10px; }
+.ind-channel-tags { display:flex; gap:7px; flex-wrap:wrap; }
+.ind-channel-tag  { padding:4px 12px; border-radius:100px; background:var(--blue-subtle); border:1px solid var(--border); font-family:var(--font-mono); font-size:.6rem; font-weight:500; letter-spacing:.1em; color:var(--blue); text-transform:uppercase; }
+.ind-channel-tag.orange { background:var(--orange-subtle); border-color:rgba(244,162,97,.2); color:var(--orange); }
+
+/* All industries overview */
+.ind-overview { padding:100px 5%; background:var(--bg-void); }
+.ind-overview-inner { max-width:1200px; margin:0 auto; }
+.ind-overview-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:56px; }
+.ind-ov-card {
+  background:var(--bg-card); border:1px solid var(--border-card);
+  border-radius:var(--radius-lg); padding:32px 24px;
+  cursor:none; transition:var(--transition); position:relative; overflow:hidden;
+}
+.ind-ov-card::after { content:''; position:absolute; bottom:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--blue),var(--orange)); transform:scaleX(0); transform-origin:left; transition:transform .4s; }
+.ind-ov-card:hover::after { transform:scaleX(1); }
+.ind-ov-card:hover { border-color:var(--border-strong); transform:translateY(-6px); box-shadow:var(--shadow-blue); }
+.ind-ov-icon  { font-size:2.2rem; margin-bottom:14px; }
+.ind-ov-title { font-family:var(--font-head); font-size:1.1rem; font-weight:800; color:var(--white); margin-bottom:8px; }
+.ind-ov-desc  { font-size:.82rem; color:var(--text-secondary); line-height:1.7; margin-bottom:14px; }
+.ind-ov-metric { font-family:var(--font-mono); font-size:.72rem; font-weight:700; color:var(--blue); letter-spacing:.04em; }
+
+/* Expertise section */
+.ind-expertise { padding:100px 5%; background:var(--bg-deep); }
+.ind-expertise-inner { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:72px; align-items:center; }
+.ind-expertise-list { display:flex; flex-direction:column; gap:14px; margin-top:28px; }
+.ind-expertise-item {
+  display:flex; gap:14px; padding:18px 20px; background:var(--bg-card);
+  border-radius:var(--radius); border:1px solid var(--border-card); transition:var(--transition);
+}
+.ind-expertise-item:hover { border-color:var(--border-strong); transform:translateX(5px); }
+.ind-exp-icon { width:42px; height:42px; border-radius:9px; background:var(--blue-subtle); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex-shrink:0; }
+.ind-exp-title { font-family:var(--font-head); font-size:.9rem; font-weight:800; color:var(--white); margin-bottom:3px; }
+.ind-exp-desc  { font-size:.8rem; color:var(--text-secondary); line-height:1.6; }
+.ind-expertise-visual {
+  background:var(--bg-card); border:1px solid var(--border-card);
+  border-radius:var(--radius-xl); padding:36px; position:relative; overflow:hidden;
+}
+.ind-expertise-visual::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--blue),var(--orange)); }
+.ind-radar-item { margin-bottom:16px; }
+.ind-radar-label { display:flex; justify-content:space-between; font-family:var(--font-body); font-size:.84rem; color:var(--text-secondary); margin-bottom:7px; font-weight:500; }
+.ind-radar-label span { color:var(--blue); font-weight:700; font-size:.78rem; }
+.ind-radar-bar  { height:5px; background:var(--bg-elevated); border-radius:3px; overflow:hidden; }
+.ind-radar-fill { height:100%; border-radius:3px; background:linear-gradient(90deg,var(--blue),var(--orange)); transition:width 1.5s ease; }
+
+/* Geography section */
+.geo-section { padding:100px 5%; background:var(--bg-void); }
+.geo-inner    { max-width:1200px; margin:0 auto; }
+.geo-grid     { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:56px; }
+.geo-card {
+  background:var(--bg-card); border:1px solid var(--border-card);
+  border-radius:var(--radius-lg); padding:28px 20px; text-align:center; transition:var(--transition);
+}
+.geo-card:hover { border-color:var(--border-strong); transform:translateY(-4px); box-shadow:var(--shadow-blue); }
+.geo-city   { font-family:var(--font-head); font-size:1.1rem; font-weight:800; color:var(--white); margin-bottom:3px; }
+.geo-state  { font-family:var(--font-mono); font-size:.62rem; color:var(--text-muted); letter-spacing:.14em; text-transform:uppercase; margin-bottom:14px; }
+.geo-count  { font-family:var(--font-display); font-size:2rem; color:var(--blue); line-height:1; }
+.geo-label  { font-family:var(--font-mono); font-size:.6rem; color:var(--text-muted); letter-spacing:.12em; text-transform:uppercase; margin-top:4px; }
+
+@media(max-width:1100px){
+  .ind-panel-inner   { grid-template-columns:1fr; gap:44px; }
+  .ind-expertise-inner { grid-template-columns:1fr; }
+  .ind-overview-grid { grid-template-columns:repeat(2,1fr); }
+  .geo-grid          { grid-template-columns:repeat(2,1fr); }
+  .ind-hero-pills    { grid-template-columns:repeat(2,1fr); }
+}
+@media(max-width:640px){
+  .ind-overview-grid { grid-template-columns:1fr; }
+  .geo-grid          { grid-template-columns:1fr 1fr; }
+  .ind-hero-pills    { grid-template-columns:1fr 1fr; }
+  .ind-tabs          { gap:7px; }
+  .ind-tab           { padding:9px 14px; font-size:.76rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+<div id="progress-bar"></div>
+
+<div id="loader">
+  <div class="loader-logo">Ad<span>Scale</span></div>
+  <div class="loader-sub">Performance Marketing Agency</div>
+  <div class="loader-bar-track"><div class="loader-bar"></div></div>
+</div>
+
+<!-- ═══════ NAVBAR ═══════ -->
+<div id="navbar-container"></div>
+
+
+<!-- ═══════ PAGE HERO ═══════ -->
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="section-label reveal">Industry Expertise</div>
+    <h1 class="reveal reveal-delay-1">
+      We Speak Your<br>Industry's Language.<br><span class="gradient-text">Fluently.</span>
+    </h1>
+    <p class="reveal reveal-delay-2">Generic marketing fails in specialized markets. AdScale has built deep playbooks for 10+ industries — so you get campaigns built on your audience's specific psychology, buying triggers, and decision patterns.</p>
+    <div class="ind-hero-pills reveal reveal-delay-3">
+      <div class="ind-hero-pill">🏥 Healthcare</div>
+      <div class="ind-hero-pill">🏠 Real Estate</div>
+      <div class="ind-hero-pill">🛍️ D2C / E-comm</div>
+      <div class="ind-hero-pill">❤️ NGO</div>
+      <div class="ind-hero-pill">📱 Media Brands</div>
+      <div class="ind-hero-pill">🎓 Education</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ INDUSTRY SELECTOR ═══════ -->
+<section class="ind-selector">
+  <div class="ind-selector-inner">
+    <div class="reveal">
+      <div class="section-label">Deep-Dive by Industry</div>
+      <h2>Select Your Industry for a <span class="gradient-text">Custom Playbook</span></h2>
+    </div>
+    <div class="ind-tabs reveal reveal-delay-1">
+      <div class="ind-tab active" onclick="showIndustry('healthcare',this)">🏥 Healthcare</div>
+      <div class="ind-tab" onclick="showIndustry('realestate',this)">🏠 Real Estate</div>
+      <div class="ind-tab" onclick="showIndustry('d2c',this)">🛍️ D2C / E-comm</div>
+      <div class="ind-tab" onclick="showIndustry('ngo',this)">❤️ NGO</div>
+      <div class="ind-tab" onclick="showIndustry('media',this)">📱 Media Brands</div>
+      <div class="ind-tab" onclick="showIndustry('education',this)">🎓 Education</div>
+    </div>
+
+    <!-- ═══ HEALTHCARE ═══ -->
+    <div class="ind-panel active" id="panel-healthcare">
+      <div class="ind-panel-inner">
+        <div>
+          <span class="ind-panel-num">01</span>
+          <span class="ind-panel-icon">🏥</span>
+          <div class="ind-panel-title">Healthcare &amp; Medical Clinics</div>
+          <div class="ind-panel-desc">Healthcare marketing requires clinical authority, emotional sensitivity, and conversion precision. Patients are scared, skeptical, and making high-stakes decisions. We build campaigns that earn trust before asking for a booking — and convert at rates most healthcare marketers have never seen.</div>
+          <div class="ind-panel-sub">Challenges We Solve</div>
+          <div class="ind-list">
+            <div class="ind-list-item"><div class="ind-list-dot orange"></div>High lead cost with low-quality, price-shopping inquiries flooding the pipeline</div>
+            <div class="ind-list-item"><div class="ind-list-dot orange"></div>Difficulty communicating clinical expertise without sounding cold or transactional</div>
+            <div class="ind-list-item"><div class="ind-list-dot orange"></div>Low trust from cold audiences — patients research extensively before choosing a clinic</div>
+            <div class="ind-list-item"><div class="ind-list-dot orange"></div>Ad restrictions on healthcare-related terms and before/after imagery</div>
+          </div>
+          <div class="ind-panel-sub blue">Our Healthcare Playbook</div>
+          <div class="ind-list">
+            <div class="ind-list-item"><div class="ind-list-dot blue"></div>Authority-first creative — doctor credentials, awards, and patient outcome data lead every ad</div>
+            <div class="ind-list-item"><div class="ind-list-dot blue"></div>Education-based content funnel that warms cold audiences before any direct booking ask</div>
+            <div class="ind-list-item"><div class="ind-list-dot blue"></div>Qualified lead forms that filter serious patients from price-shoppers at source</div>
+            <div class="ind-list-item"><div class="ind-list-dot blue"></div>Retargeting sequences targeting video viewers of explainer content — highest-intent pool</div>
+            <div class="ind-list-item"><div class="ind-list-dot blue"></div>Google Search campaigns capturing active treatment research queries</div>
+          </div>
+          <div class="ind-cta-bar">
+            <a href="contact.html" class="lb lb-orange">
+              <div class="lb-shine"></div>
+              <span class="lb-text">Healthcare Marketing Audit <span class="arrow">→</span></span>
+            </a>
+            <a href="case-studies.html" class="lb">
+              <div class="lb-shine"></div>
+              <span class="lb-text">See Kanayaa Case Study</span>
+            </a>
+          </div>
+        </div>
+        <div>
+          <div class="ind-visual-card">
+            <div class="ind-visual-img">
+              <img data-src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=700&q=80" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Healthcare" loading="lazy">
+            </div>
+            <div class="ind-visual-body">
+              <div class="ind-metric-grid">
+                <div class="ind-metric"><div class="ind-metric-val">₹18</div><div class="ind-metric-label">CPL Achieved</div></div>
+                <div class="ind-metric"><div class="ind-metric-val orange">340%</div><div class="ind-metric-label">Lead Growth</div></div>
+                <div class="ind-metric"><div class="ind-metric-val">4.1x</div><div class="ind-metric-label">ROAS</div></div>
+                <div class="ind-metric"><div class="ind-metric-val orange">38%</div><div class="ind-metric-label">Booking Rate</div></div>
+              </div>
+              <div class="ind-channels">
+                <h5>Channels We Use</h5>
+                <div class="ind-channel-tags">
+                  <span class="ind-channel-tag">Meta Ads</span>
+                  <span class="ind-channel-tag">Google Search</span>
+                  <span class="ind-channel-tag">Instagram Reels</span>
+                  <span class="ind-channel-tag orange">YouTube</span>
+                  <span class="ind-channel-tag orange">Retargeting</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ REAL ESTATE ═══ -->
+    <div class="ind-panel" id="panel-realestate">
+      <div class="ind-panel-inner">
+        <div>
+          <span class="ind-panel-num">02</span>
+          <span class="ind-panel-icon">🏠</span>
+          <div class="ind-panel-title">Real Estate &amp; Property Brands</div>
+          <div class="ind-panel-desc">Real estate is the most competitive paid advertising category in India — most agencies run identical campaigns. AdScale builds differentiated positioning and precision targeting that attracts verified buyers and serious investors, not just browsers.</div>
+          <div class="ind-panel-sub">Challenges We Solve</div>
+          <div class="ind-list">
+            <div class="ind-list-item"><div class="ind-list-dot orange"></div>Extremely high CPL in a crowded category where every developer runs identical campaigns</div>
+            <div class="ind-list-item"><div class="ind-list-dot orange"></div>Low lead quality — inquiry forms filled by price shoppers and tire-kickers</div>
+            <div class="ind-list-item"><div class="ind-list-dot orange"></div>Long sales cycles requiring nurturing sequences most agencies never build</div>
+            <div class="ind-list-item"><div class="ind-list-dot orange"></div>Inability to communicate premium positioning against noisier, lower-quality competitors</div>
+          </div>
+          <div class="ind-panel-sub blue">Our Real Estate Playbook</div>
+          <div class="ind-list">
+            <div class="ind-list-item"><div class="ind-list-dot blue"></div>Brand differentiation strategy — own a clear position before spending on ads</div>
+            <div class="ind-list-item"><div class="ind-list-dot blue"></div>HNI targeting using income proxies, luxury interest clusters, and investment-intent signals on Meta</div>
+            <div class="ind-list-item"><div class="ind-list-dot blue"></div>Google Search capturing high-intent queries with location + property type specificity</div>
+            <div class="ind-list-item"><div class="ind-list-dot blue"></div>Virtual property tour videos that pre-qualify buyers before the call</div>
+            <div class="ind-list-item"><div class="ind-list-dot blue"></div>Separate campaigns for end-users, investors, and NRI buyers with distinct messaging</div>
+          </div>
+          <div class="ind-cta-bar">
+            <a href="contact.html" class="lb lb-orange">
+              <div class="lb-shine"></div>
+              <span class="lb-text">Real Estate Audit <span class="arrow">→</span></span>
+            </a>
+            <a href="case-studies.html" class="lb">
+              <div class="lb-shine"></div>
+              <span class="lb-text">See Kanak Group Case</span>
+            </a>
+          </div>
+        </div>
+        <div>
+          <div class="ind-visual-card">
+            <div class="ind-visual-img">
+              <img data-src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=700&q=80" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Real Estate" loading="lazy">
+            </div>
+            <div class="ind-visual-body">
+              <div class="ind-metric-grid">
+                <div class="ind-metric"><div class="ind-metric-val">5x</div><div class="ind-metric-label">Lead Quality</div></div>
+                <div class="ind-metric"><div class="ind-metric-val orange">608%</div><div class="ind-metric-label">Volume Growth</div></div>
+                <div class="ind-metric"><div class="ind-metric-val">₹42</div><div class="ind-metric-label">Best CPL</div></div>
+                <div class="ind-metric"><div class="ind-metric-val orange">3.8x</div><div class="ind-metric-label">ROAS</div></div>
+              </div>
+              <div class="ind-channels">
+                <h5>Channels We Use</h5>
+                <div class="ind-channel-tags">
+                  <span class="ind-channel-tag">Meta Ads</span>
+                  <span class="ind-channel-tag">Google Search</span>
+                  <span class="ind-channel-tag">YouTube</span>
+                  <span class="ind-channel-tag orange">Display</span>
+                  <span class="ind-channel-tag orange">Retargeting</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ D2C ═══ -->
+    <div class="ind-panel" id="panel-d2c">
+      <div class="ind-panel-inner">
+        <div>
+          <span class="ind-panel-num">03</span>
+          <span class="ind-panel-icon">🛍️</span>
+          <div class="ind-panel-title">D2C Brands &amp; E-commerce</div>
+          <div class="ind-panel-desc">D2C is a creative arms race. The brand with the sharpest hooks, strongest visual identity, and most sophisticated retargeting wins. We build D2C systems that create first-purchase conversions from cold audiences and turn buyers into repeat customers with lifecycle marketing that compounds.</div>
+          <div class="ind-panel-sub">Challenges We Solve</div>
+          <div class="ind-list">
+            <div class="ind-list-item"><div class="ind-list-dot orange"></div>High CAC eating into margins with no clear path to profitability</div>
+            <div class="ind-list-item"><div class="ind-list-dot orange"></div>Creative fatigue — same visuals stop converting after 2–3 weeks</div>
+            <div class="ind-list-item"><div class="ind-list-dot orange"></div>Low repeat purchase rates with no retargeting or lifecycle sequence in place</div>
+            <div class="ind-list-item"><div class="ind-list-dot orange"></div>Inability to stand out where dozens of brands run similar-looking ads</div>
+          </div>
+          <div class="ind-panel-sub blue">Our D2C Playbook</div>
+          <div class="ind-list">
+            <div class="ind-list-item"><div class="ind-list-dot blue"></div>Hook library with 20+ tested opening formats specific to your product category</div>
+            <div class="ind-list-item"><div class="ind-list-dot blue"></div>Advantage+ Shopping campaigns with catalog integration for automated optimization</div>
+            <div class="ind-list-item"><div class="ind-list-dot blue"></div>3-stage retargeting: video viewers → product visitors → cart abandoners with escalating urgency</div>
+            <div class="ind-list-item"><div class="ind-list-dot blue"></div>Seasonal calendar aligned with Indian shopping behavior — festivals, weddings, gifting windows</div>
+            <div class="ind-list-item"><div class="ind-list-dot blue"></div>UGC-style creative direction outperforming polished production in most categories</div>
+          </div>
+          <div class="ind-cta-bar">
+            <a href="contact.html" class="lb lb-orange">
+              <div class="lb-shine"></div>
+              <span class="lb-text">D2C Growth Audit <span class="arrow">→</span></span>
+            </a>
+            <a href="case-studies.html" class="lb">
+              <div class="lb-shine"></div>
+              <span class="lb-text">See Jewellery Case Study</span>
+            </a>
+          </div>
+        </div>
+        <div>
+          <div class="ind-visual-card">
+            <div class="ind-visual-img">
+              <img data-src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=700&q=80" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="D2C" loading="lazy">
+            </div>
+            <div class="ind-visual-body">
+              <div class="ind-metric-grid">
+                <div class="ind-metric"><div class="ind-metric-val">5.2x</div><div class="ind-metric-label">ROAS</div></div>
+                <div class="ind-metric"><div class="ind-metric-val orange">280%</div><div class="ind-metric-label">Revenue Growth</div></div>
+                <div class="ind-metric"><div class="ind-metric-val">₹9</div><div class="ind-metric-label">Cost Per Click</div></div>
+                <div class="ind-metric"><div class="ind-metric-val orange">3.4%</div><div class="ind-metric-label">Conv. Rate</div></div>
+              </div>
+              <div class="ind-channels">
+                <h5>Channels We Use</h5>
+                <div class="ind-channel-tags">
+                  <span class="ind-channel-tag">Instagram Reels</span>
+                  <span class="ind-channel-tag">Meta Shopping</span>
+                  <span class="ind-channel-tag orange">Retargeting</span>
+                  <span class="ind-channel-tag orange">UGC Ads</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ NGO ═══ -->
+    <div class="ind-panel" id="panel-ngo">
+      <div class="ind-panel-inner">
+        <div>
+          <span class="ind-panel-num">04</span>
+          <span class="ind-panel-icon">❤️</span>
+          <div class="ind-panel-title">NGOs &amp; Social Impact Brands</div>
+          <div class="ind-panel-desc">NGO marketing is about storytelling that moves people to action. Emotional resonance, mission clarity, and donor psychology require a completely different approach than commercial advertising. We've helped NGOs exceed fundraising targets by 3x using behavioral storytelling frameworks.</div>
+          <div class="ind-panel-sub">Challenges We Solve</div>
+          <div class="ind-list">
+            <div class="ind-list-item"><div class="ind-list-dot orange"></div>Zero margin for wasted spend — every rupee must convert efficiently</div>
+            <div class="ind-list-item"><div class="ind-list-dot orange"></div>Donor skepticism — audiences want to verify legitimacy before donating</div>
+            <div class="ind-list-item"><div class="ind-list-dot orange"></div>No established donor base or retargeting audience initially</div>
+            <div class="ind-list-item"><div class="ind-list-dot orange"></div>Difficulty creating compelling content without professional production resources</div>
+          </div>
+          <div class="ind-panel-sub blue">Our NGO Playbook</div>
+          <div class="ind-list">
+            <div class="ind-list-item"><div class="ind-list-dot blue"></div>3-part story arc: Problem → Mission → Impact — told with urgency and authenticity</div>
+            <div class="ind-list-item"><div class="ind-list-dot blue"></div>Raw, real video that outperforms polished production — authenticity builds trust faster</div>
+            <div class="ind-list-item"><div class="ind-list-dot blue"></div>Social proof integration: donor count, testimonials, and live progress updates in creatives</div>
+            <div class="ind-list-item"><div class="ind-list-dot blue"></div>Donation page with multiple giving tiers, urgency signals, and impact visualization</div>
+            <div class="ind-list-item"><div class="ind-list-dot blue"></div>Platform compliance specialists for animal rescue, child welfare, and environmental causes</div>
+          </div>
+          <div class="ind-cta-bar">
+            <a href="contact.html" class="lb lb-orange">
+              <div class="lb-shine"></div>
+              <span class="lb-text">NGO Marketing Strategy <span class="arrow">→</span></span>
+            </a>
+            <a href="case-studies.html" class="lb">
+              <div class="lb-shine"></div>
+              <span class="lb-text">See Barks &amp; Tails Case</span>
+            </a>
+          </div>
+        </div>
+        <div>
+          <div class="ind-visual-card">
+            <div class="ind-visual-img">
+              <img data-src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=700&q=80" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="NGO" loading="lazy">
+            </div>
+            <div class="ind-visual-body">
+              <div class="ind-metric-grid">
+                <div class="ind-metric"><div class="ind-metric-val">3x</div><div class="ind-metric-label">Donation Target</div></div>
+                <div class="ind-metric"><div class="ind-metric-val orange">₹22</div><div class="ind-metric-label">Cost Per Donor</div></div>
+                <div class="ind-metric"><div class="ind-metric-val">72hr</div><div class="ind-metric-label">First Donations</div></div>
+                <div class="ind-metric"><div class="ind-metric-val orange">4.8%</div><div class="ind-metric-label">Click-to-Donate</div></div>
+              </div>
+              <div class="ind-channels">
+                <h5>Channels We Use</h5>
+                <div class="ind-channel-tags">
+                  <span class="ind-channel-tag">Meta Video</span>
+                  <span class="ind-channel-tag">Facebook Fundraisers</span>
+                  <span class="ind-channel-tag orange">Storytelling Ads</span>
+                  <span class="ind-channel-tag orange">Instagram Stories</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ MEDIA ═══ -->
+    <div class="ind-panel" id="panel-media">
+      <div class="ind-panel-inner">
+        <div>
+          <span class="ind-panel-num">05</span>
+          <span class="ind-panel-icon">📱</span>
+          <div class="ind-panel-title">Media Brands &amp; Content Creators</div>
+          <div class="ind-panel-desc">Media brands face a unique challenge: growing an audience that brands want to pay to reach while maintaining authenticity. AdScale builds hybrid organic-paid growth systems that expand your reach to exactly the right demographic and unlock monetization faster.</div>
+          <div class="ind-panel-sub">Challenges We Solve</div>
+          <div class="ind-list">
+            <div class="ind-list-item"><div class="ind-list-dot orange"></div>Algorithm-dependent growth that plateaus and crashes overnight with no paid safety net</div>
+            <div class="ind-list-item"><div class="ind-list-dot orange"></div>Follower count without engagement quality — meaningless for brand partnerships</div>
+            <div class="ind-list-item"><div class="ind-list-dot orange"></div>No clear monetization strategy to convert audience into revenue</div>
+            <div class="ind-list-item"><div class="ind-list-dot orange"></div>Content produced without data — guessing what works instead of knowing what wins</div>
+          </div>
+          <div class="ind-panel-sub blue">Our Media Brand Playbook</div>
+          <div class="ind-list">
+            <div class="ind-list-item"><div class="ind-list-dot blue"></div>Content audit identifying your top 20% of formats driving 80% of reach — then systemizing them</div>
+            <div class="ind-list-item"><div class="ind-list-dot blue"></div>Paid amplification of top organic content at ₹300–₹1,000/day for 10x organic reach extension</div>
+            <div class="ind-list-item"><div class="ind-list-dot blue"></div>Follower acquisition campaigns targeting competitor audiences with strong identity hook content</div>
+            <div class="ind-list-item"><div class="ind-list-dot blue"></div>Verified analytics media kit development to unlock brand partnership conversations</div>
+            <div class="ind-list-item"><div class="ind-list-dot blue"></div>YouTube SEO and ad strategy for long-form content brands building searchable libraries</div>
+          </div>
+          <div class="ind-cta-bar">
+            <a href="contact.html" class="lb lb-orange">
+              <div class="lb-shine"></div>
+              <span class="lb-text">Grow Your Media Brand <span class="arrow">→</span></span>
+            </a>
+            <a href="case-studies.html" class="lb">
+              <div class="lb-shine"></div>
+              <span class="lb-text">See Trendy Talks Case</span>
+            </a>
+          </div>
+        </div>
+        <div>
+          <div class="ind-visual-card">
+            <div class="ind-visual-img">
+              <img data-src="https://images.unsplash.com/photo-1561489413-985b06da5bee?w=700&q=80" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Media Brand" loading="lazy">
+            </div>
+            <div class="ind-visual-body">
+              <div class="ind-metric-grid">
+                <div class="ind-metric"><div class="ind-metric-val">180%</div><div class="ind-metric-label">Follower Growth</div></div>
+                <div class="ind-metric"><div class="ind-metric-val orange">4.2%</div><div class="ind-metric-label">Engagement Rate</div></div>
+                <div class="ind-metric"><div class="ind-metric-val">45</div><div class="ind-metric-label">Days to Monetize</div></div>
+                <div class="ind-metric"><div class="ind-metric-val orange">3</div><div class="ind-metric-label">Brand Deals</div></div>
+              </div>
+              <div class="ind-channels">
+                <h5>Channels We Use</h5>
+                <div class="ind-channel-tags">
+                  <span class="ind-channel-tag">Instagram Reels</span>
+                  <span class="ind-channel-tag">YouTube Ads</span>
+                  <span class="ind-channel-tag orange">Audience Building</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ EDUCATION ═══ -->
+    <div class="ind-panel" id="panel-education">
+      <div class="ind-panel-inner">
+        <div>
+          <span class="ind-panel-num">06</span>
+          <span class="ind-panel-icon">🎓</span>
+          <div class="ind-panel-title">Education &amp; EdTech Brands</div>
+          <div class="ind-panel-desc">Education marketing works on a long buying cycle — students and parents research extensively, compare options, and delay decisions based on fear of making the wrong choice. AdScale builds trust-first campaigns that guide prospects through a structured decision journey and convert at exactly the right moment.</div>
+          <div class="ind-panel-sub">Challenges We Solve</div>
+          <div class="ind-list">
+            <div class="ind-list-item"><div class="ind-list-dot orange"></div>Long decision cycles with multiple stakeholders — student, parent, employer — all needing different messages</div>
+            <div class="ind-list-item"><div class="ind-list-dot orange"></div>High CPL from mass targeting without intent or demographic precision</div>
+            <div class="ind-list-item"><div class="ind-list-dot orange"></div>Difficulty demonstrating ROI of education investment in a 30-second ad</div>
+            <div class="ind-list-item"><div class="ind-list-dot orange"></div>Admissions seasonality creating feast-or-famine pipeline problems</div>
+          </div>
+          <div class="ind-panel-sub blue">Our Education Playbook</div>
+          <div class="ind-list">
+            <div class="ind-list-item"><div class="ind-list-dot blue"></div>Separate campaign tracks for students vs. parents with distinct messaging and decision drivers</div>
+            <div class="ind-list-item"><div class="ind-list-dot blue"></div>Outcome-focused creative: placement records, alumni success stories, salary data</div>
+            <div class="ind-list-item"><div class="ind-list-dot blue"></div>Free resource lead magnets — career guides, sample classes, counselling sessions</div>
+            <div class="ind-list-item"><div class="ind-list-dot blue"></div>Nurture sequences for long-cycle prospects who need 30–90 days to decide</div>
+            <div class="ind-list-item"><div class="ind-list-dot blue"></div>YouTube explainer pre-rolls targeting career decision and high school graduation searches</div>
+          </div>
+          <div class="ind-cta-bar">
+            <a href="contact.html" class="lb lb-orange">
+              <div class="lb-shine"></div>
+              <span class="lb-text">Education Marketing Audit <span class="arrow">→</span></span>
+            </a>
+            <a href="contact.html" class="lb">
+              <div class="lb-shine"></div>
+              <span class="lb-text">Book Strategy Call</span>
+            </a>
+          </div>
+        </div>
+        <div>
+          <div class="ind-visual-card">
+            <div class="ind-visual-img">
+              <img data-src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=700&q=80" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Education" loading="lazy">
+            </div>
+            <div class="ind-visual-body">
+              <div class="ind-metric-grid">
+                <div class="ind-metric"><div class="ind-metric-val">3.5x</div><div class="ind-metric-label">Avg ROAS</div></div>
+                <div class="ind-metric"><div class="ind-metric-val orange">55%</div><div class="ind-metric-label">CPL Reduction</div></div>
+                <div class="ind-metric"><div class="ind-metric-val">₹85</div><div class="ind-metric-label">Avg CPL</div></div>
+                <div class="ind-metric"><div class="ind-metric-val orange">24%</div><div class="ind-metric-label">Enrolment Rate</div></div>
+              </div>
+              <div class="ind-channels">
+                <h5>Channels We Use</h5>
+                <div class="ind-channel-tags">
+                  <span class="ind-channel-tag">Google Search</span>
+                  <span class="ind-channel-tag">YouTube Pre-roll</span>
+                  <span class="ind-channel-tag">Meta Ads</span>
+                  <span class="ind-channel-tag orange">Lead Magnets</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /ind-selector-inner -->
+</section>
+
+<!-- ═══════ ALL INDUSTRIES OVERVIEW ═══════ -->
+<section class="ind-overview">
+  <div class="ind-overview-inner">
+    <div class="reveal text-center" style="max-width:600px;margin:0 auto;">
+      <div class="section-label" style="justify-content:center;">Full Coverage</div>
+      <h2>10+ Industries.<br><span class="gradient-text">One Consistent Standard.</span></h2>
+      <p class="mt-16">Beyond our core verticals, AdScale has active playbooks across additional industry categories — each with platform-specific strategy and proven conversion benchmarks.</p>
+    </div>
+    <div class="ind-overview-grid">
+      <div class="ind-ov-card reveal" onclick="showIndustry('healthcare',document.querySelector('.ind-tab'));document.querySelector('.ind-selector').scrollIntoView({behavior:'smooth'})">
+        <div class="ind-ov-icon">🏥</div>
+        <div class="ind-ov-title">Healthcare &amp; Clinics</div>
+        <div class="ind-ov-desc">Skin, dental, fertility, ortho, and wellness clinics with authority-first ad strategies that convert skeptical patients into booked appointments.</div>
+        <div class="ind-ov-metric">₹18 CPL · 340% Lead Growth →</div>
+      </div>
+      <div class="ind-ov-card reveal reveal-delay-1">
+        <div class="ind-ov-icon">🏠</div>
+        <div class="ind-ov-title">Real Estate &amp; Property</div>
+        <div class="ind-ov-desc">Developers, consultancies, and personal brands in residential, commercial, and luxury real estate across Lucknow and India.</div>
+        <div class="ind-ov-metric">5x Leads · ₹42 CPL →</div>
+      </div>
+      <div class="ind-ov-card reveal reveal-delay-2">
+        <div class="ind-ov-icon">🛍️</div>
+        <div class="ind-ov-title">D2C &amp; E-commerce</div>
+        <div class="ind-ov-desc">Jewellery, fashion, beauty, home decor, food, and consumer products scaling on Instagram and Meta Shopping.</div>
+        <div class="ind-ov-metric">5.2x ROAS · 280% Revenue →</div>
+      </div>
+      <div class="ind-ov-card reveal">
+        <div class="ind-ov-icon">❤️</div>
+        <div class="ind-ov-title">NGO &amp; Social Impact</div>
+        <div class="ind-ov-desc">Animal rescue, child welfare, environmental causes, and social enterprise fundraising built on emotional storytelling.</div>
+        <div class="ind-ov-metric">3x Donation Target →</div>
+      </div>
+      <div class="ind-ov-card reveal reveal-delay-1">
+        <div class="ind-ov-icon">📱</div>
+        <div class="ind-ov-title">Media &amp; Content Brands</div>
+        <div class="ind-ov-desc">News pages, lifestyle brands, comedy channels, and creator businesses scaling audiences and unlocking brand partnerships.</div>
+        <div class="ind-ov-metric">180% Follower Growth →</div>
+      </div>
+      <div class="ind-ov-card reveal reveal-delay-2">
+        <div class="ind-ov-icon">🎓</div>
+        <div class="ind-ov-title">Education &amp; EdTech</div>
+        <div class="ind-ov-desc">Coaching institutes, online courses, universities, and skills platforms with student and parent-targeted campaigns.</div>
+        <div class="ind-ov-metric">3.5x ROAS · 55% CPL Drop →</div>
+      </div>
+      <div class="ind-ov-card reveal">
+        <div class="ind-ov-icon">🍽️</div>
+        <div class="ind-ov-title">Food &amp; Hospitality</div>
+        <div class="ind-ov-desc">Restaurants, cloud kitchens, cafes, hotels, and event venues driving footfall, delivery orders, and bookings with hyper-local targeting.</div>
+        <div class="ind-ov-metric">Local Reach · Walk-in Conversion →</div>
+      </div>
+      <div class="ind-ov-card reveal reveal-delay-1">
+        <div class="ind-ov-icon">💼</div>
+        <div class="ind-ov-title">Professional Services</div>
+        <div class="ind-ov-desc">Lawyers, CAs, architects, and consultants building credibility-first digital brands that generate qualified inbound inquiries.</div>
+        <div class="ind-ov-metric">Authority Building · Lead Gen →</div>
+      </div>
+      <div class="ind-ov-card reveal reveal-delay-2">
+        <div class="ind-ov-icon">💪</div>
+        <div class="ind-ov-title">Fitness &amp; Wellness</div>
+        <div class="ind-ov-desc">Gyms, yoga studios, personal trainers, and wellness brands converting aspirational audiences into committed members.</div>
+        <div class="ind-ov-metric">Member Acquisition · Retention →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ EXPERTISE ═══════ -->
+<section class="ind-expertise">
+  <div class="ind-expertise-inner">
+    <div class="reveal-left">
+      <div class="section-label">Why It Matters</div>
+      <h2>Generic Agencies Lose.<br><span class="gradient-text">Specialists Win.</span></h2>
+      <p style="font-size:.9rem;color:var(--text-secondary);line-height:1.85;margin-bottom:16px;">A campaign built without understanding your industry's buying psychology wastes your budget on messages that have already been proven wrong in your category.</p>
+      <div class="ind-expertise-list">
+        <div class="ind-expertise-item">
+          <div class="ind-exp-icon">🎯</div>
+          <div>
+            <div class="ind-exp-title">Message-Market Fit from Day One</div>
+            <div class="ind-exp-desc">We know what your audience fears, desires, and objects to — so we don't test messages already proven wrong in your category.</div>
+          </div>
+        </div>
+        <div class="ind-expertise-item">
+          <div class="ind-exp-icon">⚡</div>
+          <div>
+            <div class="ind-exp-title">Faster Time to Results</div>
+            <div class="ind-exp-desc">Industry playbooks compress the learning curve by months. We start with proven frameworks and refine from there.</div>
+          </div>
+        </div>
+        <div class="ind-expertise-item">
+          <div class="ind-exp-icon">🔬</div>
+          <div>
+            <div class="ind-exp-title">Platform Compliance Knowledge</div>
+            <div class="ind-exp-desc">Healthcare and financial ads have strict restrictions. Real estate has specific claim rules. We know the guardrails.</div>
+          </div>
+        </div>
+        <div class="ind-expertise-item">
+          <div class="ind-exp-icon">📊</div>
+          <div>
+            <div class="ind-exp-title">Benchmarks You Can Trust</div>
+            <div class="ind-exp-desc">We know what a good CPL looks like in your category and what ROAS is genuinely strong — so we set accurate expectations and exceed them.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ind-expertise-visual reveal-right">
+      <div class="section-label" style="margin-bottom:20px;">Industry Performance Scores</div>
+      <div class="ind-radar-item"><div class="ind-radar-label">Healthcare &amp; Clinics <span>Expert</span></div><div class="ind-radar-bar"><div class="ind-radar-fill" style="width:0" data-width="95%"></div></div></div>
+      <div class="ind-radar-item"><div class="ind-radar-label">Real Estate <span>Expert</span></div><div class="ind-radar-bar"><div class="ind-radar-fill" style="width:0" data-width="92%"></div></div></div>
+      <div class="ind-radar-item"><div class="ind-radar-label">D2C / E-commerce <span>Expert</span></div><div class="ind-radar-bar"><div class="ind-radar-fill" style="width:0" data-width="90%"></div></div></div>
+      <div class="ind-radar-item"><div class="ind-radar-label">NGO &amp; Social Impact <span>Expert</span></div><div class="ind-radar-bar"><div class="ind-radar-fill" style="width:0" data-width="88%"></div></div></div>
+      <div class="ind-radar-item"><div class="ind-radar-label">Media &amp; Content <span>Advanced</span></div><div class="ind-radar-bar"><div class="ind-radar-fill" style="width:0" data-width="85%"></div></div></div>
+      <div class="ind-radar-item"><div class="ind-radar-label">Education &amp; EdTech <span>Advanced</span></div><div class="ind-radar-bar"><div class="ind-radar-fill" style="width:0" data-width="82%"></div></div></div>
+      <div class="ind-radar-item"><div class="ind-radar-label">Food &amp; Hospitality <span>Proficient</span></div><div class="ind-radar-bar"><div class="ind-radar-fill" style="width:0" data-width="75%"></div></div></div>
+      <div class="ind-radar-item"><div class="ind-radar-label">Professional Services <span>Proficient</span></div><div class="ind-radar-bar"><div class="ind-radar-fill" style="width:0" data-width="72%"></div></div></div>
+      <div style="margin-top:22px;padding:16px 18px;background:var(--bg-elevated);border-radius:var(--radius-sm);border:1px solid var(--border);">
+        <p style="font-size:.82rem;color:var(--text-secondary);line-height:1.7;">Not seeing your industry? <a href="contact.html" style="color:var(--blue);font-weight:600;">Book a call</a> — we'll honestly assess whether we're the right fit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ GEOGRAPHY ═══════ -->
+<section class="geo-section">
+  <div class="geo-inner">
+    <div class="reveal text-center" style="max-width:600px;margin:0 auto;">
+      <div class="section-label" style="justify-content:center;">Where We Operate</div>
+      <h2>Lucknow-Based.<br><span class="gradient-text">India-Wide Execution.</span></h2>
+      <p class="mt-16">Headquartered in Lucknow with clients across Tier 1, 2, and 3 Indian cities — we understand regional nuances that Delhi/Mumbai agencies miss.</p>
+    </div>
+    <div class="geo-grid">
+      <div class="geo-card reveal">
+        <div class="geo-city">Lucknow</div>
+        <div class="geo-state">Uttar Pradesh · HQ</div>
+        <div class="geo-count"><span class="counter" data-target="30" data-suffix="+">0+</span></div>
+        <div class="geo-label">Active Clients</div>
+      </div>
+      <div class="geo-card reveal reveal-delay-1">
+        <div class="geo-city">Delhi NCR</div>
+        <div class="geo-state">Delhi / Noida / Gurgaon</div>
+        <div class="geo-count"><span class="counter" data-target="8" data-suffix="+">0+</span></div>
+        <div class="geo-label">Active Clients</div>
+      </div>
+      <div class="geo-card reveal reveal-delay-2">
+        <div class="geo-city">Mumbai</div>
+        <div class="geo-state">Maharashtra</div>
+        <div class="geo-count"><span class="counter" data-target="5" data-suffix="+">0+</span></div>
+        <div class="geo-label">Active Clients</div>
+      </div>
+      <div class="geo-card reveal reveal-delay-3">
+        <div class="geo-city">Pan India</div>
+        <div class="geo-state">Remote Execution</div>
+        <div class="geo-count"><span class="counter" data-target="10" data-suffix="+">0+</span></div>
+        <div class="geo-label">Remote Clients</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CTA ═══════ -->
+<section class="cta-section cta-section-dark">
+  <div class="cta-inner reveal">
+    <div class="section-label" style="justify-content:center;">Your Industry. Our Expertise.</div>
+    <h2>Let's Build a Campaign That Speaks<br>Your Audience's <span class="gradient-text">Language.</span></h2>
+    <p>Book a free 30-minute strategy call. We'll share the exact playbook we'd use for your industry, your city, and your specific growth goals.</p>
+    <div class="cta-actions">
+      <a href="contact.html" class="lb lb-orange">
+        <div class="lb-shine"></div>
+        <span class="lb-text">Book Free Industry Audit <span class="arrow">→</span></span>
+      </a>
+      <a href="https://wa.me/917388509954" target="_blank" class="lb lb-green">
+        <div class="lb-shine"></div>
+        <span class="lb-text">💬 WhatsApp Divyank</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+ <div id="footer"></div>
+
+
+<!-- Scroll Top -->
+<button id="scroll-top-lb" class="lb lb-circle"
+  style="background:#060C14;"
+  onclick="window.scrollTo({top:0,behavior:'smooth'})"
+  title="Back to top">
+  <div class="lb-shine"></div>
+  <span class="lb-text">↑</span>
+</button>
+
+<script src="js/main.js" defer></script>
+<script>
+/* Industry tab switcher */
+function showIndustry(id, btn) {
+  document.querySelectorAll('.ind-tab').forEach(t => t.classList.remove('active'));
+  const activeBtn = btn && btn.classList ? btn : document.querySelector(`.ind-tab[onclick*="${id}"]`);
+  if (activeBtn) activeBtn.classList.add('active');
+  document.querySelectorAll('.ind-panel').forEach(p => p.classList.remove('active'));
+  const panel = document.getElementById('panel-' + id);
+  if (panel) {
+    panel.classList.add('active');
+    initLazyInPanel(panel);
+  }
+}
+
+/* Lazy load images inside newly active panels */
+function initLazyInPanel(panel) {
+  panel.querySelectorAll('img[data-src]').forEach(img => {
+    if (!img.src || img.src.includes('data:image')) {
+      img.src = img.dataset.src;
+      img.removeAttribute('data-src');
+    }
+  });
+}
+
+/* Radar bar animation */
+const radarFills = document.querySelectorAll('.ind-radar-fill');
+const radarObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const targetW = e.target.dataset.width || e.target.style.width || '0%';
+      e.target.style.width = '0%';
+      setTimeout(() => { e.target.style.width = targetW; }, 120);
+      radarObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+radarFills.forEach(b => {
+  if (b.dataset.width) b.style.width = '0%';
+  radarObs.observe(b);
+});
+
+/* Load first panel lazy images on page load */
+window.addEventListener('load', () => {
+  const firstPanel = document.querySelector('.ind-panel.active');
+  if (firstPanel) initLazyInPanel(firstPanel);
+});
+</script>
+</body>
+</html>

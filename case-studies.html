@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AdScale Media Case Studies — Real campaigns, real results. See how we've driven 340% lead growth, 4.2x ROAS, and revenue breakthroughs for brands across India.">
+<title>Case Studies | AdScale Media</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+/* ── CASE STUDIES PAGE EXTRAS ── */
+
+/* Filter chips bar */
+.cs-filter-bar {
+  background:var(--bg-deep); border-bottom:1px solid var(--border);
+  padding:18px 5%; position:sticky; top:68px; z-index:100;
+}
+.cs-filter-inner {
+  max-width:1200px; margin:0 auto;
+  display:flex; gap:8px; align-items:center; flex-wrap:wrap;
+}
+.cs-chip {
+  padding:7px 20px; border-radius:100px; border:1px solid var(--border);
+  background:transparent; font-family:var(--font-mono); font-size:.65rem;
+  font-weight:500; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--text-muted); cursor:none; transition:var(--transition);
+}
+.cs-chip:hover  { border-color:var(--blue); color:var(--blue); }
+.cs-chip.active { background:var(--blue); border-color:var(--blue); color:var(--white); }
+
+/* Overview grid */
+.cs-overview { padding:80px 5%; background:var(--bg-deep); }
+.cs-overview-inner { max-width:1200px; margin:0 auto; }
+.cs-overview-grid {
+  display:grid; grid-template-columns:repeat(4,1fr); gap:2px;
+  border:1px solid var(--border); border-radius:var(--radius-lg);
+  overflow:hidden; margin-top:52px;
+}
+.cs-ov-item {
+  padding:40px 28px; background:var(--bg-card);
+  border-right:1px solid var(--border); text-align:center; transition:var(--transition);
+}
+.cs-ov-item:last-child { border-right:none; }
+.cs-ov-item:hover { background:var(--bg-elevated); }
+.cs-ov-val   { font-family:var(--font-display); font-size:clamp(2.5rem,5vw,3.5rem); line-height:1; margin-bottom:10px; }
+.cs-ov-label { font-family:var(--font-mono); font-size:.65rem; color:var(--text-muted); letter-spacing:.14em; text-transform:uppercase; }
+
+/* Main section */
+.cs-main { padding:80px 5% 120px; background:var(--bg-void); }
+.cs-main-inner { max-width:1200px; margin:0 auto; }
+
+/* Featured large case */
+.cs-featured {
+  background:var(--bg-card); border:1px solid var(--border-card);
+  border-radius:var(--radius-xl); overflow:hidden; margin-bottom:28px;
+  transition:var(--transition);
+}
+.cs-featured:hover { border-color:var(--border-strong); box-shadow:var(--shadow-blue); }
+.cs-featured-img { height:340px; overflow:hidden; position:relative; }
+.cs-featured-img img { width:100%; height:100%; object-fit:cover; filter:brightness(.55) saturate(1.3); transition:transform .8s,filter .8s; }
+.cs-featured:hover .cs-featured-img img { transform:scale(1.04); filter:brightness(.7) saturate(1.4); }
+.cs-featured-overlay { position:absolute; inset:0; background:linear-gradient(to top,rgba(5,5,8,1) 0%,rgba(5,5,8,.4) 50%,transparent 100%); }
+.cs-featured-overlay-content { position:absolute; bottom:32px; left:44px; right:44px; }
+.cs-industry-tag {
+  display:inline-block; background:var(--blue); color:var(--white);
+  font-family:var(--font-mono); font-size:.62rem; font-weight:700; letter-spacing:.14em;
+  text-transform:uppercase; padding:4px 14px; border-radius:100px; margin-bottom:12px;
+}
+.cs-featured-overlay-content h2 { font-family:var(--font-head); font-size:clamp(1.3rem,2.8vw,2rem); font-weight:800; color:var(--white); line-height:1.25; }
+.cs-featured-body { padding:44px; }
+.cs-featured-grid { display:grid; grid-template-columns:1fr 1fr; gap:44px; }
+
+/* Shared section label inside case */
+.cs-section-title {
+  font-family:var(--font-mono); font-size:.65rem; font-weight:700;
+  letter-spacing:.18em; text-transform:uppercase; color:var(--text-muted);
+  margin-bottom:14px; display:flex; align-items:center; gap:8px;
+}
+.cs-section-title::before { content:''; width:18px; height:1px; background:var(--blue); }
+
+.cs-content-block p { font-size:.88rem; color:var(--text-secondary); line-height:1.8; }
+
+.cs-strategy-list { display:flex; flex-direction:column; gap:9px; margin-top:12px; }
+.cs-strategy-item { display:flex; gap:10px; align-items:flex-start; font-size:.84rem; color:var(--text-secondary); line-height:1.6; }
+.cs-strategy-dot { width:6px; height:6px; border-radius:50%; background:var(--orange); flex-shrink:0; margin-top:7px; }
+
+/* Metrics row */
+.cs-metrics-row { display:flex; gap:12px; flex-wrap:wrap; margin-top:20px; }
+.cs-metric-big {
+  background:var(--bg-elevated); border:1px solid var(--border-card);
+  border-radius:var(--radius); padding:18px 20px; min-width:110px; flex:1; text-align:center; transition:var(--transition);
+}
+.cs-metric-big:hover { border-color:var(--border-strong); transform:translateY(-3px); }
+.cs-metric-big.blue   { border-top:2px solid var(--blue); }
+.cs-metric-big.orange { border-top:2px solid var(--orange); }
+.cs-metric-big-val    { font-family:var(--font-display); font-size:2rem; color:var(--white); line-height:1; margin-bottom:5px; letter-spacing:.03em; }
+.cs-metric-big-val.blue   { color:var(--blue); }
+.cs-metric-big-val.orange { color:var(--orange); }
+.cs-metric-big-val.green  { color:var(--green); }
+.cs-metric-big-label { font-family:var(--font-mono); font-size:.6rem; color:var(--text-muted); letter-spacing:.12em; text-transform:uppercase; }
+
+/* Before / After */
+.cs-before-after { display:grid; grid-template-columns:1fr auto 1fr; gap:10px; align-items:center; margin-top:20px; }
+.cs-ba-box { background:var(--bg-elevated); border:1px solid var(--border); border-radius:var(--radius); padding:18px 20px; }
+.cs-ba-box.after { border-color:rgba(0,200,150,.3); }
+.cs-ba-label { font-family:var(--font-mono); font-size:.62rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--text-muted); margin-bottom:8px; display:flex; align-items:center; gap:6px; }
+.cs-ba-label .dot { width:6px; height:6px; border-radius:50%; }
+.cs-ba-label .dot.red   { background:#ef4444; }
+.cs-ba-label .dot.green { background:var(--green); }
+.cs-ba-val   { font-family:var(--font-head); font-size:1.4rem; font-weight:800; color:var(--white); }
+.cs-ba-arrow { font-size:1.5rem; color:var(--blue); text-align:center; }
+.cs-timeline-tag {
+  display:inline-flex; align-items:center; gap:6px;
+  background:var(--blue-subtle); border:1px solid var(--border);
+  border-radius:100px; padding:4px 14px;
+  font-family:var(--font-mono); font-size:.65rem; font-weight:500;
+  color:var(--blue); margin-top:12px;
+}
+
+/* Inside-case testimonial */
+.cs-testimonial {
+  margin-top:20px; padding:18px 22px; background:var(--bg-elevated);
+  border-radius:var(--radius-sm); border-left:2px solid var(--blue);
+}
+.cs-testimonial-text   { font-size:.84rem; color:var(--text-secondary); font-style:italic; line-height:1.7; margin-bottom:8px; }
+.cs-testimonial-author { font-family:var(--font-mono); font-size:.65rem; font-weight:700; color:var(--blue); letter-spacing:.1em; text-transform:uppercase; }
+
+/* Process tags row */
+.cs-process-used { display:flex; gap:7px; flex-wrap:wrap; margin-top:14px; }
+.cs-process-tag {
+  padding:4px 12px; border-radius:100px; background:var(--blue-subtle);
+  border:1px solid var(--border); font-family:var(--font-mono); font-size:.6rem;
+  font-weight:500; letter-spacing:.1em; color:var(--text-muted); text-transform:uppercase;
+}
+
+/* 2-col grid for smaller cases */
+.cs-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; }
+.cs-card {
+  background:var(--bg-card); border:1px solid var(--border-card);
+  border-radius:var(--radius-xl); overflow:hidden; transition:var(--transition);
+}
+.cs-card:hover { transform:translateY(-8px); border-color:var(--border-strong); box-shadow:var(--shadow-blue); }
+.cs-card-img   { height:230px; overflow:hidden; position:relative; }
+.cs-card-img img { width:100%; height:100%; object-fit:cover; filter:brightness(.6) saturate(1.2); transition:transform .7s,filter .7s; }
+.cs-card:hover .cs-card-img img { transform:scale(1.06); filter:brightness(.75) saturate(1.3); }
+.cs-card-img-overlay { position:absolute; inset:0; background:linear-gradient(to top,rgba(5,5,8,.9) 0%,transparent 60%); }
+.cs-card-img-tags { position:absolute; top:14px; left:14px; display:flex; gap:7px; }
+.cs-card-img-tag {
+  background:rgba(5,5,8,.8); backdrop-filter:blur(8px); color:var(--text-secondary);
+  font-family:var(--font-mono); font-size:.6rem; font-weight:600; letter-spacing:.12em;
+  text-transform:uppercase; padding:3px 10px; border-radius:100px; border:1px solid var(--border);
+}
+.cs-card-body { padding:28px; }
+.cs-client-name { font-family:var(--font-mono); font-size:.62rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--orange); margin-bottom:9px; }
+.cs-card-title  { font-family:var(--font-head); font-size:1.05rem; font-weight:800; color:var(--white); line-height:1.3; margin-bottom:14px; }
+.cs-card-excerpt { font-size:.82rem; color:var(--text-secondary); line-height:1.75; margin-bottom:18px; }
+.cs-card-metrics { display:flex; gap:14px; flex-wrap:wrap; padding-top:14px; border-top:1px solid var(--border-card); }
+.cs-card-metric-val   { font-family:var(--font-display); font-size:1.5rem; color:var(--blue); line-height:1; letter-spacing:.02em; }
+.cs-card-metric-label { font-family:var(--font-mono); font-size:.6rem; color:var(--text-muted); letter-spacing:.1em; text-transform:uppercase; margin-top:3px; }
+
+/* Mid CTA banner */
+.cs-mid-cta {
+  background:var(--bg-elevated); border:1px solid var(--border);
+  border-radius:var(--radius-lg); padding:36px 44px; margin:36px 0;
+  display:flex; justify-content:space-between; align-items:center;
+  flex-wrap:wrap; gap:20px; position:relative; overflow:hidden;
+}
+.cs-mid-cta::before { content:''; position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg,transparent,var(--blue),transparent); }
+.cs-mid-cta h3 { font-family:var(--font-head); font-size:1.4rem; font-weight:800; color:var(--white); margin-bottom:6px; }
+.cs-mid-cta p  { font-size:.85rem; color:var(--text-secondary); }
+
+@media(max-width:1100px){
+  .cs-overview-grid { grid-template-columns:repeat(2,1fr); }
+  .cs-ov-item       { border-right:none; border-bottom:1px solid var(--border); }
+  .cs-featured-grid { grid-template-columns:1fr; }
+  .cs-before-after  { grid-template-columns:1fr; }
+  .cs-ba-arrow      { transform:rotate(90deg); }
+}
+@media(max-width:768px){
+  .cs-grid { grid-template-columns:1fr; }
+  .cs-featured-overlay-content { left:20px; right:20px; bottom:20px; }
+  .cs-featured-body { padding:24px 20px; }
+  .cs-mid-cta { flex-direction:column; padding:24px 20px; }
+}
+@media(max-width:640px){
+  .cs-overview-grid { grid-template-columns:1fr 1fr; }
+  .cs-metrics-row   { flex-direction:row; }
+  .cs-metric-big    { min-width:calc(50% - 6px); }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+<div id="progress-bar"></div>
+
+<div id="loader">
+  <div class="loader-logo">Ad<span>Scale</span></div>
+  <div class="loader-sub">Performance Marketing Agency</div>
+  <div class="loader-bar-track"><div class="loader-bar"></div></div>
+</div>
+
+<!-- ═══════ NAVBAR ═══════ -->
+<div id="navbar-container"></div>
+
+
+<!-- ═══════ PAGE HERO ═══════ -->
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="section-label reveal">Proven Results</div>
+    <h1 class="reveal reveal-delay-1">
+      Real Brands.<br>Real Campaigns.<br><span class="gradient-text">Real Revenue.</span>
+    </h1>
+    <p class="reveal reveal-delay-2">No invented screenshots. No hypothetical projections. Every case study below is from a real client campaign with real attribution data — showing exactly what AdScale did, why we did it, and what happened as a result.</p>
+    <div class="reveal reveal-delay-3" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:2rem;">
+      <a href="contact.html" class="lb lb-orange">
+        <div class="lb-shine"></div>
+        <span class="lb-text">Get Your Own Case Study <span class="arrow">→</span></span>
+      </a>
+      <a href="services.html" class="lb">
+        <div class="lb-shine"></div>
+        <span class="lb-text">See Our Services</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FILTER BAR ═══════ -->
+<div class="cs-filter-bar">
+  <div class="cs-filter-inner">
+    <button class="cs-chip active" onclick="filterCS('all',this)">All Industries</button>
+    <button class="cs-chip" onclick="filterCS('healthcare',this)">🏥 Healthcare</button>
+    <button class="cs-chip" onclick="filterCS('real-estate',this)">🏠 Real Estate</button>
+    <button class="cs-chip" onclick="filterCS('d2c',this)">🛍️ D2C</button>
+    <button class="cs-chip" onclick="filterCS('ngo',this)">❤️ NGO</button>
+    <button class="cs-chip" onclick="filterCS('media',this)">📱 Media</button>
+  </div>
+</div>
+
+<!-- ═══════ OVERVIEW STATS ═══════ -->
+<section class="cs-overview">
+  <div class="cs-overview-inner">
+    <div class="reveal text-center" style="max-width:600px;margin:0 auto;">
+      <div class="section-label" style="justify-content:center;">Aggregate Performance</div>
+      <h2>Numbers Across<br><span class="gradient-text">All Client Campaigns</span></h2>
+      <p class="mt-16">These are real aggregate numbers pulled from all active and completed client campaigns — not cherry-picked best results.</p>
+    </div>
+    <div class="cs-overview-grid">
+      <div class="cs-ov-item reveal">
+        <div class="cs-ov-val gradient-text"><span class="counter" data-target="4" data-suffix=".2x">0</span></div>
+        <div class="cs-ov-label">Average ROAS</div>
+      </div>
+      <div class="cs-ov-item reveal reveal-delay-1">
+        <div class="cs-ov-val gradient-text-orange"><span class="counter" data-target="60" data-suffix="%">0%</span></div>
+        <div class="cs-ov-label">Average CPL Reduction</div>
+      </div>
+      <div class="cs-ov-item reveal reveal-delay-2">
+        <div class="cs-ov-val gradient-text"><span class="counter" data-target="300" data-suffix="%">0%</span></div>
+        <div class="cs-ov-label">Avg Lead Volume Growth</div>
+      </div>
+      <div class="cs-ov-item reveal reveal-delay-3">
+        <div class="cs-ov-val gradient-text-orange"><span class="counter" data-target="50" data-suffix="+">0+</span></div>
+        <div class="cs-ov-label">Brands Scaled</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ MAIN CASES ═══════ -->
+<section class="cs-main">
+  <div class="cs-main-inner">
+
+    <!-- ══ CASE 1: KANAYAA — FEATURED ══ -->
+    <div class="cs-featured reveal" data-industry="healthcare">
+      <div class="cs-featured-img">
+        <img data-src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1200&q=80" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Kanayaa Skin Clinic" loading="lazy">
+        <div class="cs-featured-overlay">
+          <div class="cs-featured-overlay-content">
+            <div class="cs-industry-tag">⭐ Featured Case — Healthcare</div>
+            <h2>How Kanayaa Skin Clinic Cut Their Lead Cost by 96% and Grew Volume by 340%</h2>
+          </div>
+        </div>
+      </div>
+      <div class="cs-featured-body">
+        <div class="cs-featured-grid">
+          <div>
+            <div class="cs-section-title">The Problem</div>
+            <div class="cs-content-block">
+              <p>Kanayaa Skin Clinic in Lucknow was running Facebook Ads independently — spending ₹40,000/month and generating leads at ₹480 per inquiry. Worse, the leads were low-quality — mostly price-shoppers and non-serious inquiries who never converted to actual patients. The clinic's premium positioning was being completely undermined by generic targeting and weak creative. Their booking rate from ad leads was under 8%.</p>
+            </div>
+            <div class="cs-section-title" style="margin-top:24px;">The Strategy</div>
+            <div class="cs-strategy-list">
+              <div class="cs-strategy-item"><div class="cs-strategy-dot"></div>Rebuilt audience targeting around intent signals — people actively researching skin treatments, competitor clinic visitors, and dermatology content consumers</div>
+              <div class="cs-strategy-item"><div class="cs-strategy-dot"></div>Developed new creative angles using social proof (before/after results), authority (doctor credentials), and urgency (consultation availability)</div>
+              <div class="cs-strategy-item"><div class="cs-strategy-dot"></div>Replaced generic lead forms with a qualified intake form that filtered for serious patients only — reducing volume but dramatically increasing quality</div>
+              <div class="cs-strategy-item"><div class="cs-strategy-dot"></div>Built a retargeting sequence for video viewers who watched 50%+ of the doctor's explainer content — highest-intent cold audience</div>
+              <div class="cs-strategy-item"><div class="cs-strategy-dot"></div>Launched Instagram Reels using patient journey content and educational hooks that positioned Kanayaa as the authority in Lucknow's skin care space</div>
+            </div>
+            <div class="cs-timeline-tag">📅 60-day campaign · Budget: ₹40,000/month</div>
+          </div>
+          <div>
+            <div class="cs-section-title">The Results</div>
+            <div class="cs-metrics-row">
+              <div class="cs-metric-big blue">
+                <div class="cs-metric-big-val blue">₹<span class="counter" data-target="18" data-suffix="">0</span></div>
+                <div class="cs-metric-big-label">Cost Per Lead</div>
+              </div>
+              <div class="cs-metric-big orange">
+                <div class="cs-metric-big-val orange"><span class="counter" data-target="340" data-suffix="%">0%</span></div>
+                <div class="cs-metric-big-label">Lead Volume Growth</div>
+              </div>
+              <div class="cs-metric-big blue">
+                <div class="cs-metric-big-val green"><span class="counter" data-target="4" data-suffix=".1x">0</span></div>
+                <div class="cs-metric-big-label">ROAS Achieved</div>
+              </div>
+              <div class="cs-metric-big orange">
+                <div class="cs-metric-big-val orange"><span class="counter" data-target="38" data-suffix="%">0%</span></div>
+                <div class="cs-metric-big-label">Lead-to-Booking Rate</div>
+              </div>
+            </div>
+            <div class="cs-section-title" style="margin-top:24px;">Before vs. After</div>
+            <div class="cs-before-after">
+              <div class="cs-ba-box">
+                <div class="cs-ba-label"><span class="dot red"></span>Before AdScale</div>
+                <div class="cs-ba-val">₹480 CPL</div>
+                <p style="font-size:.75rem;color:var(--text-muted);margin-top:5px;">8% booking rate · Generic leads · Low quality</p>
+              </div>
+              <div class="cs-ba-arrow">→</div>
+              <div class="cs-ba-box after">
+                <div class="cs-ba-label"><span class="dot green"></span>After AdScale</div>
+                <div class="cs-ba-val" style="color:var(--green);">₹18 CPL</div>
+                <p style="font-size:.75rem;color:var(--text-muted);margin-top:5px;">38% booking rate · Qualified patients · High intent</p>
+              </div>
+            </div>
+            <div class="cs-testimonial">
+              <div class="cs-testimonial-text">"My cost per patient went from ₹480 to ₹18 — that's not a typo. The team understood healthcare marketing at a level I've never seen. Genuinely transformative."</div>
+              <div class="cs-testimonial-author">Dr. Kritika S. — Kanayaa Skin Clinic</div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:28px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;">
+          <div class="cs-process-used">
+            <span class="cs-process-tag">Meta Ads</span>
+            <span class="cs-process-tag">Behavioral Targeting</span>
+            <span class="cs-process-tag">Creative Strategy</span>
+            <span class="cs-process-tag">Retargeting Funnel</span>
+            <span class="cs-process-tag">Lead Qualification</span>
+          </div>
+          <a href="contact.html" class="lb lb-orange lb-sm" style="margin-left:auto;">
+            <div class="lb-shine"></div>
+            <span class="lb-text">Get Similar Results <span class="arrow">→</span></span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- MID CTA 1 -->
+    <div class="cs-mid-cta reveal">
+      <div>
+        <h3>Want Results Like These?</h3>
+        <p>Book a free 30-minute audit call. We'll tell you exactly what's wrong with your current marketing and what we'd do differently.</p>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="contact.html" class="lb lb-orange">
+          <div class="lb-shine"></div>
+          <span class="lb-text">Get Free Audit <span class="arrow">→</span></span>
+        </a>
+      </div>
+    </div>
+
+    <!-- ══ CASES GRID (2-col) ══ -->
+    <div class="cs-grid">
+
+      <!-- CASE 2: KANAK GROUP -->
+      <div class="cs-card reveal" data-industry="real-estate">
+        <div class="cs-card-img">
+          <img data-src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=700&q=80" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Kanak Group" loading="lazy">
+          <div class="cs-card-img-overlay"></div>
+          <div class="cs-card-img-tags">
+            <span class="cs-card-img-tag">Real Estate</span>
+            <span class="cs-card-img-tag">Lead Gen</span>
+          </div>
+        </div>
+        <div class="cs-card-body">
+          <div class="cs-client-name">Kanak Group · Lucknow</div>
+          <div class="cs-card-title">Premium Property Brand Built From Scratch — 5x Qualified Lead Growth in 90 Days</div>
+          <div class="cs-card-excerpt">Kanak Group had a great product but an invisible brand. They were losing leads to louder competitors with weaker properties purely because of poor positioning. AdScale rebuilt their identity from the ground up — visual presence, messaging architecture, and a precision Meta + Google campaign system that targeted verified buyers, not just browsers.</div>
+          <div class="cs-section-title" style="margin-top:16px;">Strategy Applied</div>
+          <div class="cs-strategy-list">
+            <div class="cs-strategy-item"><div class="cs-strategy-dot"></div>Premium brand positioning workshop — "Lucknow's most trusted residential developer" framing</div>
+            <div class="cs-strategy-item"><div class="cs-strategy-dot"></div>Google Search capture for high-intent queries ("luxury apartments Lucknow", "3BHK Gomti Nagar")</div>
+            <div class="cs-strategy-item"><div class="cs-strategy-dot"></div>Meta campaigns targeting HNI audiences: income signals, luxury interest clusters, competitor page audiences</div>
+            <div class="cs-strategy-item"><div class="cs-strategy-dot"></div>Virtual property tour creatives with 30-second preview hooks that filtered for serious buyers</div>
+          </div>
+          <div class="cs-card-metrics">
+            <div><div class="cs-card-metric-val">5x</div><div class="cs-card-metric-label">Qualified Leads</div></div>
+            <div><div class="cs-card-metric-val">₹42</div><div class="cs-card-metric-label">Cost Per Lead</div></div>
+            <div><div class="cs-card-metric-val">3.8x</div><div class="cs-card-metric-label">ROAS</div></div>
+            <div><div class="cs-card-metric-val">90</div><div class="cs-card-metric-label">Days to Result</div></div>
+          </div>
+          <div class="cs-testimonial" style="margin-top:18px;">
+            <div class="cs-testimonial-text">"We went from invisible to the most recognizable property brand in our segment in 3 months. 5x more qualified leads and our site visits doubled."</div>
+            <div class="cs-testimonial-author">Rohit K. — Kanak Group</div>
+          </div>
+          <div class="cs-process-used" style="margin-top:14px;">
+            <span class="cs-process-tag">Brand Strategy</span>
+            <span class="cs-process-tag">Google Ads</span>
+            <span class="cs-process-tag">Meta Ads</span>
+            <span class="cs-process-tag">Creative Direction</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CASE 3: JEWELLERY D2C -->
+      <div class="cs-card reveal reveal-delay-1" data-industry="d2c">
+        <div class="cs-card-img">
+          <img data-src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=700&q=80" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="D2C Jewellery" loading="lazy">
+          <div class="cs-card-img-overlay"></div>
+          <div class="cs-card-img-tags">
+            <span class="cs-card-img-tag">D2C</span>
+            <span class="cs-card-img-tag">E-commerce</span>
+          </div>
+        </div>
+        <div class="cs-card-body">
+          <div class="cs-client-name">Artificial Jewellery Brand · India</div>
+          <div class="cs-card-title">Instagram Reel Strategy Drives 280% Revenue Growth and 5.2x ROAS in Q1</div>
+          <div class="cs-card-excerpt">This Lucknow-based artificial jewellery brand was getting organic reach but converting almost nothing to sales. Their ads looked like everyone else's. AdScale rebuilt their creative strategy around aspirational styling content, hook-heavy Reels, and a retargeting architecture that converted window shoppers into repeat buyers at scale.</div>
+          <div class="cs-section-title" style="margin-top:16px;">Strategy Applied</div>
+          <div class="cs-strategy-list">
+            <div class="cs-strategy-item"><div class="cs-strategy-dot"></div>Developed 15+ Reel hook formulas specific to jewellery buying psychology (gifting, styling, occasion-based)</div>
+            <div class="cs-strategy-item"><div class="cs-strategy-dot"></div>Launched Advantage+ Shopping campaigns on Meta with catalog-integrated creative</div>
+            <div class="cs-strategy-item"><div class="cs-strategy-dot"></div>Built 3-stage retargeting — video viewers → product page visitors → cart abandoners — with escalating urgency messaging</div>
+            <div class="cs-strategy-item"><div class="cs-strategy-dot"></div>Seasonal content calendar aligned with wedding season, festivals, and gifting windows</div>
+          </div>
+          <div class="cs-card-metrics">
+            <div><div class="cs-card-metric-val">280%</div><div class="cs-card-metric-label">Revenue Growth</div></div>
+            <div><div class="cs-card-metric-val">5.2x</div><div class="cs-card-metric-label">ROAS</div></div>
+            <div><div class="cs-card-metric-val">₹9</div><div class="cs-card-metric-label">Cost Per Click</div></div>
+            <div><div class="cs-card-metric-val">3.4%</div><div class="cs-card-metric-label">Conv. Rate</div></div>
+          </div>
+          <div class="cs-testimonial" style="margin-top:18px;">
+            <div class="cs-testimonial-text">"Our paid Reels were getting shared organically. That's how good the content quality was. 280% revenue growth in one quarter is beyond what we imagined."</div>
+            <div class="cs-testimonial-author">Priya M. — Jewellery Brand</div>
+          </div>
+          <div class="cs-process-used" style="margin-top:14px;">
+            <span class="cs-process-tag">Instagram Reels</span>
+            <span class="cs-process-tag">Meta Shopping</span>
+            <span class="cs-process-tag">Content Strategy</span>
+            <span class="cs-process-tag">Retargeting</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CASE 4: BARKS & TAILS NGO -->
+      <div class="cs-card reveal" data-industry="ngo">
+        <div class="cs-card-img">
+          <img data-src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=700&q=80" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Barks and Tails NGO" loading="lazy">
+          <div class="cs-card-img-overlay"></div>
+          <div class="cs-card-img-tags">
+            <span class="cs-card-img-tag">NGO</span>
+            <span class="cs-card-img-tag">Social Impact</span>
+          </div>
+        </div>
+        <div class="cs-card-body">
+          <div class="cs-client-name">Barks &amp; Tails · Animal NGO</div>
+          <div class="cs-card-title">NGO Fundraising Campaign Exceeds Donation Target by 3x Using Emotional Storytelling Ads</div>
+          <div class="cs-card-excerpt">Barks &amp; Tails, an animal rescue NGO, needed to raise emergency funds for a rescue operation but had no established donor base and zero ad experience. AdScale developed an emotional storytelling campaign rooted in behavioral psychology — using narrative arcs, social proof, and urgency frameworks that drove donations from a cold audience within 72 hours of launch.</div>
+          <div class="cs-section-title" style="margin-top:16px;">Strategy Applied</div>
+          <div class="cs-strategy-list">
+            <div class="cs-strategy-item"><div class="cs-strategy-dot"></div>Developed a 3-part story arc — the problem (animal in distress), the mission (rescue operation), the impact (outcome if funded)</div>
+            <div class="cs-strategy-item"><div class="cs-strategy-dot"></div>Used video ads with emotional hooks in the first 3 seconds — no logo, no branding, just raw story</div>
+            <div class="cs-strategy-item"><div class="cs-strategy-dot"></div>Targeted animal lovers, pet owners, and philanthropic-interest audiences in Tier 1 Indian cities</div>
+            <div class="cs-strategy-item"><div class="cs-strategy-dot"></div>Donation page optimized with social proof counters, urgency timers, and multiple giving tiers</div>
+          </div>
+          <div class="cs-card-metrics">
+            <div><div class="cs-card-metric-val">3x</div><div class="cs-card-metric-label">Donation Target</div></div>
+            <div><div class="cs-card-metric-val">₹22</div><div class="cs-card-metric-label">Cost Per Donor</div></div>
+            <div><div class="cs-card-metric-val">72hr</div><div class="cs-card-metric-label">To First Donations</div></div>
+            <div><div class="cs-card-metric-val">4.8%</div><div class="cs-card-metric-label">Click-to-Donate Rate</div></div>
+          </div>
+          <div class="cs-testimonial" style="margin-top:18px;">
+            <div class="cs-testimonial-text">"We raised 3x our fundraising target in 10 days. AdScale understands NGO marketing like nobody else — they told our story in a way that made strangers donate."</div>
+            <div class="cs-testimonial-author">Samira L. — Barks &amp; Tails</div>
+          </div>
+          <div class="cs-process-used" style="margin-top:14px;">
+            <span class="cs-process-tag">Storytelling Ads</span>
+            <span class="cs-process-tag">Meta Video</span>
+            <span class="cs-process-tag">Psychology Hooks</span>
+            <span class="cs-process-tag">Conversion Optimization</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CASE 5: TRENDY TALKS MEDIA -->
+      <div class="cs-card reveal reveal-delay-1" data-industry="media">
+        <div class="cs-card-img">
+          <img data-src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&q=80" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Trendy Talks" loading="lazy">
+          <div class="cs-card-img-overlay"></div>
+          <div class="cs-card-img-tags">
+            <span class="cs-card-img-tag">Real Estate</span>
+            <span class="cs-card-img-tag">DE PRIMERA PROPERTIES</span>
+          </div>
+        </div>
+        <div class="cs-card-body">
+          <div class="cs-client-name">DE PRIMERA PROPERTIES · REAL ESTATE</div>
+          <div class="cs-card-title">Luxury Real Estate Brand Generates 2.5x More Qualified Leads and Closes High-Ticket Deals in 60 Days</div>
+          <div class="cs-card-excerpt">De Primera Properties had strong inventory but struggled with inconsistent lead quality and low conversion from digital channels. Most inquiries were either unqualified or price-sensitive. AdScale rebuilt their acquisition system — combining high-intent ad funnels, premium content positioning, and local audience targeting — to attract serious buyers, improve conversion rates, and position the brand as a premium real estate authority.</div>
+          <div class="cs-section-title" style="margin-top:16px;">Strategy Applied</div>
+          <div class="cs-strategy-list">
+            <div class="cs-strategy-item"><div class="cs-strategy-dot"></div>* Identified high-intent buyer segments across Lucknow and nearby markets — restructured targeting to filter out low-quality leads</div>
+            <div class="cs-strategy-item"><div class="cs-strategy-dot"></div>Built premium creative direction (visuals + messaging) to attract serious, high-ticket buyers instead of casual inquiries</div>
+            <div class="cs-strategy-item"><div class="cs-strategy-dot"></div>Ran hyper-local paid campaigns focusing on investment-driven audiences and ready-to-buy prospects</div>
+            <div class="cs-strategy-item"><div class="cs-strategy-dot"></div>Optimized landing + WhatsApp funnel to reduce friction and increase qualified conversations</div>
+          </div>
+          <div class="cs-card-metrics">
+            <div><div class="cs-card-metric-val">2–3x</div><div class="cs-card-metric-label">Qualified Lead</div></div>
+            <div><div class="cs-card-metric-val">30–50%</div><div class="cs-card-metric-label">Site Visit Conversions</div></div>
+            <div><div class="cs-card-metric-val">60</div><div class="cs-card-metric-label">Days to High-Intent Leads</div></div>
+            <div><div class="cs-card-metric-val">2–5</div><div class="cs-card-metric-label">High-Ticket Closures Generated</div></div>
+          </div>
+          <div class="cs-testimonial" style="margin-top:18px;">
+            <div class="cs-testimonial-text">"Earlier we were getting leads, but not buyers. After working with AdScale, the quality completely changed — serious clients started coming in, and conversions improved significantly."</div>
+            <div class="cs-testimonial-author">— Team De Primera Properties</div>
+          </div>
+          <div class="cs-process-used" style="margin-top:14px;">
+            <span class="cs-process-tag">REAL ESTATE MARKETING</span>
+            <span class="cs-process-tag">HIGH-INTENT LEADS</span>
+            <span class="cs-process-tag">PAID ADS + FUNNEL</span>
+            <span class="cs-process-tag">CONVERSION OPTIMIZATION</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /cs-grid -->
+
+    <!-- MID CTA 2 -->
+    <div class="cs-mid-cta reveal" style="margin-top:36px;">
+      <div>
+        <h3>Your Brand Could Be Our Next Case Study.</h3>
+        <p>We're selective about the brands we take on — and that's why our results are consistent. Book a call to find out if we're the right fit.</p>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="contact.html" class="lb lb-orange">
+          <div class="lb-shine"></div>
+          <span class="lb-text">Apply to Work With Us <span class="arrow">→</span></span>
+        </a>
+        <a href="https://wa.me/917388509954" target="_blank" class="lb lb-green">
+          <div class="lb-shine"></div>
+          <span class="lb-text">💬 WhatsApp</span>
+        </a>
+      </div>
+    </div>
+
+    
+
+  </div>
+</section>
+
+<!-- ═══════ CTA ═══════ -->
+<section class="cta-section cta-section-dark">
+  <div class="cta-inner reveal">
+    <div class="section-label" style="justify-content:center;">Ready to Scale?</div>
+    <h2>Book Your Free<br><span class="gradient-text">Marketing Audit</span></h2>
+    <p>We'll review your current campaigns, identify what's losing you money, and show you exactly what AdScale would do differently — in a free 30-minute call. No pitch, no pressure.</p>
+    <div class="cta-actions">
+      <a href="contact.html" class="lb lb-orange">
+        <div class="lb-shine"></div>
+        <span class="lb-text">Book Free Audit Call <span class="arrow">→</span></span>
+      </a>
+      <a href="https://wa.me/917388509954" target="_blank" class="lb lb-green">
+        <div class="lb-shine"></div>
+        <span class="lb-text">💬 WhatsApp Divyank</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+ <div id="footer"></div>
+
+<!-- Scroll Top -->
+<button id="scroll-top-lb" class="lb lb-circle"
+  style="background:#060C14;"
+  onclick="window.scrollTo({top:0,behavior:'smooth'})"
+  title="Back to top">
+  <div class="lb-shine"></div>
+  <span class="lb-text">↑</span>
+</button>
+
+<script src="js/main.js" defer></script>
+<script>
+function filterCS(industry, btn) {
+  document.querySelectorAll('.cs-chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('[data-industry]').forEach(el => {
+    const show = industry === 'all' || el.dataset.industry === industry;
+    el.style.display = show ? '' : 'none';
+    el.style.opacity = show ? '1' : '0';
+  });
+}
+</script>
+</body>
+</html>

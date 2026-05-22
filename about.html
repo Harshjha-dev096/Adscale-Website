@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="About AdScale Media — Our story, founder Divyank Yadav, vision, values and the team behind Lucknow's fastest-growing performance marketing agency.">
+<title>About Us | AdScale Media</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+/* ── ABOUT PAGE EXTRAS ── */
+
+/* Trust cards (4-col grid) */
+.trust-us-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; margin-top:64px; }
+.tu-card {
+  background:var(--bg-card); border:1px solid var(--border-card);
+  border-radius:var(--radius-lg); padding:36px 24px; text-align:center;
+  transition:var(--transition); position:relative; overflow:hidden;
+}
+.tu-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--blue),var(--green)); transform:scaleX(0); transition:transform .4s; }
+.tu-card:hover { border-color:var(--border-strong); transform:translateY(-6px); box-shadow:var(--shadow-blue); }
+.tu-card:hover::before { transform:scaleX(1); }
+.tu-icon  { font-size:2rem; margin-bottom:12px; }
+.tu-num   { font-family:var(--font-display); font-size:2.6rem; color:var(--blue); line-height:1; margin-bottom:6px; }
+.tu-label { font-family:var(--font-mono); font-size:.65rem; color:var(--text-muted); letter-spacing:.14em; text-transform:uppercase; margin-bottom:10px; }
+.tu-desc  { font-size:.82rem; color:var(--text-secondary); line-height:1.65; }
+
+/* Culture cards (2-col grid) */
+.culture-section { padding:100px 5%; background:var(--bg-void); }
+.culture-inner   { max-width:1200px; margin:0 auto; }
+.culture-grid    { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; margin-top:56px; }
+.culture-card {
+  background:var(--bg-card); border:1px solid var(--border-card);
+  border-radius:var(--radius-lg); padding:36px; display:flex; gap:18px;
+  align-items:flex-start; transition:var(--transition);
+}
+.culture-card:hover { border-color:var(--border-strong); transform:translateX(5px); }
+.culture-icon {
+  width:50px; height:50px; border-radius:var(--radius-sm);
+  background:var(--blue-subtle); border:1px solid var(--border);
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.3rem; flex-shrink:0; transition:background .3s;
+}
+.culture-card:hover .culture-icon { background:var(--blue); }
+.culture-title { font-family:var(--font-head); font-size:1rem; font-weight:800; color:var(--white); margin-bottom:8px; }
+.culture-desc  { font-size:.84rem; color:var(--text-secondary); line-height:1.75; }
+
+/* Founder stats row */
+.founder-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:28px; }
+.founder-stat  { background:var(--bg-card); border:1px solid var(--border-card); border-radius:var(--radius); padding:18px; text-align:center; }
+.fs-val   { font-family:var(--font-display); font-size:1.8rem; color:var(--blue); line-height:1; }
+.fs-label { font-family:var(--font-mono); font-size:.62rem; color:var(--text-muted); letter-spacing:.12em; text-transform:uppercase; margin-top:4px; }
+
+/* Value card number */
+.value-num { font-family:var(--font-mono); font-size:.62rem; color:var(--text-muted); letter-spacing:.15em; margin-bottom:.5rem; }
+
+/* Founder quote big */
+.founder-quote-big {
+  margin:28px 0; padding:28px 32px;
+  background:var(--bg-elevated); border-radius:var(--radius-lg);
+  border:1px solid var(--border-card); border-left:3px solid var(--blue);
+  position:relative;
+}
+.founder-quote-big::before { content:'"'; position:absolute; top:-8px; left:22px; font-family:var(--font-display); font-size:4rem; color:var(--blue); opacity:.18; line-height:1; }
+.fqb-text { font-size:1rem; color:var(--text-primary); font-style:italic; line-height:1.75; margin-bottom:10px; }
+.fqb-attr { font-family:var(--font-mono); font-size:.68rem; color:var(--blue); letter-spacing:.12em; text-transform:uppercase; }
+
+@media(max-width:1100px){
+  .trust-us-grid { grid-template-columns:repeat(2,1fr); }
+  .founder-stats { grid-template-columns:repeat(3,1fr); }
+  .culture-grid  { grid-template-columns:1fr; }
+}
+@media(max-width:640px){
+  .trust-us-grid { grid-template-columns:1fr 1fr; }
+  .founder-stats { grid-template-columns:1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+<div id="progress-bar"></div>
+
+<div id="loader">
+  <div class="loader-logo">Ad<span>Scale</span></div>
+  <div class="loader-sub">Performance Marketing Agency</div>
+  <div class="loader-bar-track"><div class="loader-bar"></div></div>
+</div>
+
+<!-- ═══════ NAVBAR ═══════ -->
+<div id="navbar-container"></div>
+
+<!-- ═══════ PAGE HERO ═══════ -->
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="section-label reveal">Our Story</div>
+    <h1 class="reveal reveal-delay-1">
+      We Built AdScale<br>Because the Old Way<br><span class="gradient-text">Wasn't Working.</span>
+    </h1>
+    <p class="reveal reveal-delay-2">
+      A Lucknow-born performance agency that blends behavioral psychology with precision paid marketing. Built by practitioners. Designed for growth-stage brands who want more than just impressions.
+    </p>
+    <div class="reveal reveal-delay-3" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:2rem;">
+      <a href="contact.html" class="lb lb-orange">
+        <div class="lb-shine"></div>
+        <span class="lb-text">Start Your Growth Journey <span class="arrow">→</span></span>
+      </a>
+      <a href="contact.html" class="lb">
+        <div class="lb-shine"></div>
+        <span class="lb-text">Meet the Team</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ ORIGIN STORY ═══════ -->
+<section class="origin-section">
+  <div class="origin-inner">
+    <!-- Left: Image -->
+    <div class="origin-img-wrap reveal-left">
+      <div class="origin-img"></div>
+      <div class="origin-badge">
+        <div class="ob-val text-blue"><span class="counter" data-target="50" data-suffix="+">0+</span></div>
+        <div class="ob-label">Brands Scaled</div>
+      </div>
+    </div>
+
+    <!-- Right: Text + timeline -->
+    <div class="origin-text reveal-right">
+      <div class="section-label">How It Started</div>
+      <h2>Born Out of<br><em>Frustration</em> with<br>Average Agencies.</h2>
+      <p>AdScale Media was founded in 2025 by Divyank Yadav after seeing too many promising brands in Lucknow pour money into agencies that delivered reports full of vanity metrics and zero real growth.</p>
+      <p>The thesis was simple: performance marketing without behavioral psychology is just expensive guesswork. Most agencies know how to run ads. Very few know why certain messages work — and how to engineer that effect consistently.</p>
+      <p>We built AdScale to be that missing piece for brands serious about growth — a team that understands both the technical infrastructure of paid media and the human psychology behind every click, scroll, and conversion decision.</p>
+
+      <div class="origin-timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot">25</div>
+          <div>
+            <div class="timeline-year">2025 — Q1</div>
+            <div class="timeline-desc"><strong>AdScale Media founded</strong> in Lucknow. First two clients onboarded in healthcare and real estate sectors.</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">Q2</div>
+          <div>
+            <div class="timeline-year">2025 — Q2</div>
+            <div class="timeline-desc"><strong>First breakthrough case study</strong> — Kanayaa Skin Clinic's lead cost drops from ₹480 to ₹18. 340% lead growth in 60 days.</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">Q3</div>
+          <div>
+            <div class="timeline-year">2025 — Q3</div>
+            <div class="timeline-desc"><strong>Expanded to D2C and NGO sectors.</strong> Team grows to 5 specialists across media buying, creative, and strategy.</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">→</div>
+          <div>
+            <div class="timeline-year">Now</div>
+            <div class="timeline-desc"><strong>50+ brands scaled</strong> across 10 industries. ₹300Cr+ in ad spend managed. 4.2x average ROAS. Still growing.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ VISION & MISSION ═══════ -->
+<section class="vision-mission">
+  <div class="vm-inner">
+    <div class="reveal text-center" style="max-width:600px;margin:0 auto;">
+      <div class="section-label" style="justify-content:center;">Our Purpose</div>
+      <h2>Vision &amp; <span class="gradient-text">Mission</span></h2>
+      <p class="mt-16">Two sides of the same coin — where we're going and why we exist.</p>
+    </div>
+    <div class="vm-grid">
+      <div class="vm-card vision reveal">
+        <div class="vm-icon">🔭</div>
+        <div class="vm-label">Our Vision</div>
+        <div class="vm-title">To Become India's Most Trusted Performance Marketing Agency for Growth-Stage Brands</div>
+        <div class="vm-text">We envision a future where every D2C brand, real estate operator, and NGO in India has access to world-class performance marketing intelligence — not just in metro cities, but in Tier 2 and Tier 3 markets where the real opportunity lives.<br><br>AdScale exists to make that access real, measurable, and affordable — without compromising on strategy depth, creative quality, or ethical execution.</div>
+      </div>
+      <div class="vm-card mission reveal reveal-delay-1">
+        <div class="vm-icon">🎯</div>
+        <div class="vm-label">Our Mission</div>
+        <div class="vm-title">To Make Every Marketing Rupee Come Back Multiplied</div>
+        <div class="vm-text">Our mission is to build growth systems so precise, so psychologically intelligent, and so well-executed that our clients look back on their pre-AdScale marketing spend as money they wish they'd spent differently.<br><br>We do this by embedding behavioral science into every campaign layer, measuring only what matters, and treating every client's brand as if it were our own — because their growth directly defines our reputation.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FOUNDER ═══════ -->
+<section class="founder-section">
+  <div class="founder-inner">
+    <!-- Left: Image -->
+    <div class="founder-img-wrap reveal-left">
+      <div class="founder-img">
+        <div class="founder-name-overlay">
+          <h3>Divyank Yadav</h3>
+          <span>Founder &amp; CEO · AdScale Media</span>
+        </div>
+      </div>
+      <div class="founder-social-float">
+        <a href="https://www.linkedin.com/in/ad-scale-0803213b4" target="_blank" title="LinkedIn">in</a>
+        <a href="https://www.instagram.com/divyank____yadav?igsh=MW1xZXBmY3Y1NDhiaA==" target="_blank" title="Instagram">ig</a>
+        <a href="tel:+917388509954" title="Call">📞</a>
+      </div>
+    </div>
+
+    <!-- Right: Content -->
+    <div class="founder-content reveal-right">
+      <div class="section-label">The Founder</div>
+      <h2>Built by Someone Who<br>Was Tired of <em>Average.</em></h2>
+      <p>Divyank Yadav founded AdScale Media after watching brand after brand in Lucknow get sold the same tired agency playbook — big promises, vanity metrics, and zero accountability for actual revenue.</p>
+      <p>As a performance marketer who'd spent time understanding both the technical infrastructure of paid media and the behavioral psychology behind consumer decisions, Divyank saw a clear gap: most agencies knew how to run ads. Nobody was engineering the psychology behind why those ads would work.</p>
+
+      <div class="founder-quote-big">
+        <div class="fqb-text">"Every rupee spent on marketing should come back multiplied. That's not a tagline — it's the standard we hold every single campaign to, without exception."</div>
+        <div class="fqb-attr">— Divyank Yadav, Founder &amp; CEO</div>
+      </div>
+
+      <p>Today, Divyank leads strategy across all AdScale client engagements — directly involved in campaign architecture, creative direction, and behavioral framework design for every brand we work with.</p>
+
+      <div class="founder-contact-list" style="margin-top:24px;">
+        <div class="fci">
+          <div class="fci-icon">📞</div>
+          <div>
+            <div class="fci-label">Phone / WhatsApp</div>
+            <div class="fci-val"><a href="tel:+917388509954">+91 7388509954</a></div>
+          </div>
+        </div>
+        <div class="fci">
+          <div class="fci-icon">✉️</div>
+          <div>
+            <div class="fci-label">Email</div>
+            <div class="fci-val"><a href="mailto:info@adscale.co.in">info@adscale.co.in</a></div>
+          </div>
+        </div>
+        <div class="fci">
+          <div class="fci-icon">🌐</div>
+          <div>
+            <div class="fci-label">Website</div>
+            <div class="fci-val"><a href="https://www.adscale.co.in" target="_blank">www.adscale.co.in</a></div>
+          </div>
+        </div>
+        <div class="fci">
+          <div class="fci-icon">📍</div>
+          <div>
+            <div class="fci-label">Location</div>
+            <div class="fci-val">Lucknow, Uttar Pradesh, India</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="founder-stats">
+        <div class="founder-stat">
+          <div class="fs-val"><span class="counter" data-target="50" data-suffix="+">0+</span></div>
+          <div class="fs-label">Brands Scaled</div>
+        </div>
+        <div class="founder-stat">
+          <div class="fs-val"><span class="counter" data-target="4" data-suffix=".2x">0</span></div>
+          <div class="fs-label">Avg ROAS</div>
+        </div>
+        <div class="founder-stat">
+          <div class="fs-val">2025</div>
+          <div class="fs-label">Founded</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CORE VALUES ═══════ -->
+<section class="values-section">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="reveal text-center" style="max-width:600px;margin:0 auto 4rem;">
+      <div class="section-label" style="justify-content:center;">What Drives Us</div>
+      <h2>The Values That Shape<br><span class="gradient-text">Every Decision We Make</span></h2>
+      <p class="mt-16">Not corporate wall art. These are the actual principles that define how we build campaigns, treat clients, and measure our own success.</p>
+    </div>
+    <div class="values-grid">
+      <div class="value-card reveal">
+        <div class="value-icon">🎯</div>
+        <div class="value-num">01</div>
+        <div class="value-title">Outcomes Over Outputs</div>
+        <div class="value-desc">We don't celebrate deliverables. We celebrate results. A campaign isn't successful because it launched — it's successful when it grows your revenue. Every decision filters through this lens.</div>
+      </div>
+      <div class="value-card reveal reveal-delay-1">
+        <div class="value-icon">🔬</div>
+        <div class="value-num">02</div>
+        <div class="value-title">Psychology Over Guesswork</div>
+        <div class="value-desc">Every hook, headline, and CTA we create is backed by behavioral science. We study how people make decisions so we can meet them exactly where their minds are — not where we wish they were.</div>
+      </div>
+      <div class="value-card reveal reveal-delay-2">
+        <div class="value-icon">🔭</div>
+        <div class="value-num">03</div>
+        <div class="value-title">Radical Transparency</div>
+        <div class="value-desc">You see everything — every data point, every decision, every test result, every failure. We don't hide behind agency speak or confusing dashboards. Clear communication is non-negotiable.</div>
+      </div>
+      <div class="value-card reveal">
+        <div class="value-icon">⚡</div>
+        <div class="value-num">04</div>
+        <div class="value-title">Speed Without Sacrificing Depth</div>
+        <div class="value-desc">We move fast. Campaigns launch in 48 hours. Reports are weekly, not monthly. But speed never comes at the cost of strategic depth — shallow thinking is expensive at scale.</div>
+      </div>
+      <div class="value-card reveal reveal-delay-1">
+        <div class="value-icon">🤝</div>
+        <div class="value-num">05</div>
+        <div class="value-title">Partnership, Not Vendor-ship</div>
+        <div class="value-desc">We're in this with you. Your growth is our growth. We don't clock out when the retainer ends — we stay invested in your brand's trajectory and bring ideas beyond the brief.</div>
+      </div>
+      <div class="value-card reveal reveal-delay-2">
+        <div class="value-icon">🌱</div>
+        <div class="value-num">06</div>
+        <div class="value-title">Tier 2 India First</div>
+        <div class="value-desc">We were built in Lucknow, for brands navigating the Indian market outside of metro bubbles. We understand how Tier 1, 2, and 3 audiences think, scroll, and buy — and we build for that reality.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ WHY TRUST US ═══════ -->
+<section style="padding:100px 5%;background:var(--bg-deep);">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="reveal text-center" style="max-width:600px;margin:0 auto;">
+      <div class="section-label" style="justify-content:center;">Trust Signals</div>
+      <h2>Why 50+ Brands<br>Trust <span class="gradient-text">AdScale</span></h2>
+      <p class="mt-16">Not promises — proof. Here's what makes AdScale different in practice, not just on paper.</p>
+    </div>
+    <div class="trust-us-grid">
+      <div class="tu-card reveal">
+        <div class="tu-icon">🚀</div>
+        <div class="tu-num"><span class="counter" data-target="48" data-suffix="hr">0</span></div>
+        <div class="tu-label">Campaign Launch</div>
+        <div class="tu-desc">From strategy approval to live campaign — our fastest launch is 48 hours. No bureaucracy, no delays.</div>
+      </div>
+      <div class="tu-card reveal reveal-delay-1">
+        <div class="tu-icon">📊</div>
+        <div class="tu-num"><span class="counter" data-target="100" data-suffix="%">0%</span></div>
+        <div class="tu-label">Transparent Reports</div>
+        <div class="tu-desc">Every client gets weekly performance reports in plain language. No jargon, no hidden data, no spin.</div>
+      </div>
+      <div class="tu-card reveal reveal-delay-2">
+        <div class="tu-icon">🧠</div>
+        <div class="tu-num"><span class="counter" data-target="10" data-suffix="+">0+</span></div>
+        <div class="tu-label">Industries Mastered</div>
+        <div class="tu-desc">From healthcare to real estate to D2C to NGOs — proven playbooks across every vertical we serve.</div>
+      </div>
+      <div class="tu-card reveal reveal-delay-3">
+        <div class="tu-icon">💰</div>
+        <div class="tu-num"><span class="counter" data-target="4" data-suffix=".2x">0</span></div>
+        <div class="tu-label">Average ROAS</div>
+        <div class="tu-desc">Not a projection — an average across all active client campaigns. Your investment comes back multiplied.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CULTURE ═══════ -->
+<section class="culture-section">
+  <div class="culture-inner">
+    <div class="reveal text-center" style="max-width:600px;margin:0 auto;">
+      <div class="section-label" style="justify-content:center;">How We Work</div>
+      <h2>The AdScale<br><span class="gradient-text">Work Culture</span></h2>
+      <p class="mt-16">Inside the agency — the habits, systems, and behaviors that make us genuinely different from the average shop.</p>
+    </div>
+    <div class="culture-grid">
+      <div class="culture-card reveal">
+        <div class="culture-icon">📅</div>
+        <div>
+          <div class="culture-title">Weekly Strategy Calls — Without Exception</div>
+          <div class="culture-desc">Every active client has a weekly growth call where we review numbers together, plan the next 7 days, and identify emerging opportunities. You're never left wondering what's happening with your campaigns.</div>
+        </div>
+      </div>
+      <div class="culture-card reveal reveal-delay-1">
+        <div class="culture-icon">🧪</div>
+        <div>
+          <div class="culture-title">Always Testing. Always Iterating.</div>
+          <div class="culture-desc">We run structured creative experiments every week. Winning variations get scaled, losing ones get cut fast. Our culture is allergic to complacency — we assume the current best can always be beaten.</div>
+        </div>
+      </div>
+      <div class="culture-card reveal">
+        <div class="culture-icon">📖</div>
+        <div>
+          <div class="culture-title">Deep Industry Research Before We Touch Ads</div>
+          <div class="culture-desc">Before launching a single creative, we study the audience's language, fears, desires, and objections — so our messaging resonates like an insider, not a marketer selling from the outside.</div>
+        </div>
+      </div>
+      <div class="culture-card reveal reveal-delay-1">
+        <div class="culture-icon">🎯</div>
+        <div>
+          <div class="culture-title">One Metric Rules All: Revenue</div>
+          <div class="culture-desc">We've banned internal celebrations for CTR, reach, or follower counts. The only number that matters is whether our work is growing our client's revenue. Everything else is noise we're trained to tune out.</div>
+        </div>
+      </div>
+      <div class="culture-card reveal">
+        <div class="culture-icon">🤝</div>
+        <div>
+          <div class="culture-title">Client Access to the Founder</div>
+          <div class="culture-desc">Every AdScale client gets direct access to Divyank — not just an account manager. Strategic decisions are made by people who understand your business, not by someone reading off a checklist.</div>
+        </div>
+      </div>
+      <div class="culture-card reveal reveal-delay-1">
+        <div class="culture-icon">📱</div>
+        <div>
+          <div class="culture-title">WhatsApp-First Communication</div>
+          <div class="culture-desc">We communicate the way Indian businesses actually operate — fast, direct, and available on WhatsApp. No ticket systems, no 5-day email threads. Real-time collaboration that matches your pace.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ TEAM PREVIEW ═══════ -->
+<section style="padding:100px 5%;background:var(--bg-deep);">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px;margin-bottom:52px;" class="reveal">
+      <div>
+        <div class="section-label">The People</div>
+        <h2>Built by Specialists,<br><span class="gradient-text">Not Generalists</span></h2>
+      </div>
+      <a href="contact.html" class="lb lb-sm">
+        <div class="lb-shine"></div>
+        <span class="lb-text">Work With Us <span class="arrow">→</span></span>
+      </a>
+    </div>
+    <div class="team-grid">
+
+      <!-- AMISHA SINGH-->
+      <div class="team-card reveal reveal-delay-1">
+        <div class="team-avatar av-am">
+          <img src="https://adscale.co.in/wp-content/uploads/2026/05/Amisha-scaled.jpeg" alt="Amisha Singh">
+        </div>
+        <div class="team-name">Amisha Singh</div>
+        <div class="team-role">Co-Founder & Marketing Head</div>
+        <p class="team-desc">Lead generation, brand visibility, and performance review loops for AdScale's own growth engine.</p>
+        <div class="team-social">
+          <a href="#" class="team-social-btn">in</a>
+        </div>
+      </div>
+
+      <!--DIVYANK-->
+      <div class="team-card reveal">
+        <div class="team-avatar av-dy">
+          <img src="https://adscale.co.in/wp-content/uploads/2026/05/divyank-Copy-scaled-e1778068145898.jpeg" alt="Divyank Yadav">
+        </div>
+        <div class="team-name">Divyank Yadav</div>
+        <div class="team-role">Founder &amp; CEO</div>
+        <p class="team-desc">Strategy, approvals, client leadership, and the overall growth direction behind AdScale Media.</p>
+        <div class="team-social">
+          <a href="https://www.linkedin.com/in/ad-scale-0803213b4" target="_blank" class="team-social-btn">in</a>
+          <a href="https://www.instagram.com/_adscale" target="_blank" class="team-social-btn">ig</a>
+        </div>
+      </div>
+      
+      <!--SIMRAN-->
+      <div class="team-card reveal reveal-delay-2">
+        <div class="team-avatar av-si">
+          <img src="https://adscale.co.in/wp-content/uploads/2026/05/Simran-scaled.jpeg" alt="Simaran Kaur">
+        </div>
+        <div class="team-name">Simran Kaur</div>
+        <div class="team-role">Operations &amp; Creative</div>
+        <p class="team-desc">Client coordination, creative flow, uploads, management rhythm, and reporting discipline.</p>
+        <div class="team-social">
+          <a href="#" class="team-social-btn">in</a>
+        </div>
+      </div>
+
+      <!--SHANU SHARMA-->
+      <div class="team-card reveal reveal-delay-3">
+        <div class="team-avatar av-sh">S</div>
+        <div class="team-name">Shanu Sharma</div>
+        <div class="team-role">Operations & Execution</div>
+        <p class="team-desc">Operations & Execution specialist at AdScale Media, driving seamless campaign delivery and performance-focused workflows.</p>
+        <div class="team-social">
+          <a href="#" class="team-social-btn">in</a>
+        </div>
+      </div>
+
+      
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CTA ═══════ -->
+<section class="cta-section cta-section-dark">
+  <div class="cta-inner reveal">
+    <div class="section-label" style="justify-content:center;">Work With Us</div>
+    <h2>Ready to Build<br><span class="gradient-text-orange">Something Real?</span></h2>
+    <p>One free strategy call. We'll audit your marketing, identify the growth levers, and show you what AdScale would do differently — no pitch deck, just straight talk.</p>
+    <div class="cta-actions">
+      <a href="contact.html" class="lb lb-orange">
+        <div class="lb-shine"></div>
+        <span class="lb-text">Book Free Strategy Call <span class="arrow">→</span></span>
+      </a>
+      <a href="https://wa.me/917388509954" target="_blank" class="lb lb-green">
+        <div class="lb-shine"></div>
+        <span class="lb-text">💬 WhatsApp Divyank</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+ <div id="footer"></div>
+
+<!-- Scroll Top -->
+<button id="scroll-top-lb" class="lb lb-circle"
+  style="background:#060C14;"
+  onclick="window.scrollTo({top:0,behavior:'smooth'})"
+  title="Back to top">
+  <div class="lb-shine"></div>
+  <span class="lb-text">↑</span>
+</button>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>

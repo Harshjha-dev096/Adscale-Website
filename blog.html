@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AdScale Media Blog — Expert insights on performance marketing, Meta Ads, Google Ads, brand building, and growth strategy for Indian businesses.">
+<title>Blog &amp; Insights | AdScale Media</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+/* ── BLOG PAGE EXTRAS ── */
+
+/* Stats strip */
+.blog-stats { padding:52px 5%; background:var(--bg-deep); border-bottom:1px solid var(--border); }
+.blog-stats-inner { max-width:1200px; margin:0 auto; display:flex; gap:44px; align-items:center; flex-wrap:wrap; justify-content:space-between; }
+.blog-stat { text-align:center; }
+.blog-stat-num   { font-family:var(--font-display); font-size:2rem; color:var(--blue); line-height:1; letter-spacing:.04em; }
+.blog-stat-label { font-family:var(--font-mono); font-size:.62rem; color:var(--text-muted); letter-spacing:.14em; text-transform:uppercase; margin-top:5px; }
+
+/* Newsletter inline */
+.blog-nl-form { display:flex; gap:0; border-radius:var(--radius-sm); overflow:hidden; border:1px solid var(--border-strong); min-width:280px; max-width:360px; }
+.blog-nl-input { flex:1; padding:12px 16px; background:var(--bg-card); border:none; outline:none; font-family:var(--font-body); font-size:.84rem; color:var(--white); }
+.blog-nl-input::placeholder { color:var(--text-faint); }
+.blog-nl-btn { padding:12px 20px; background:var(--blue); color:var(--white); border:none; font-family:var(--font-body); font-size:.75rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; cursor:none; transition:background .3s; white-space:nowrap; }
+.blog-nl-btn:hover { background:var(--blue-bright); }
+
+/* Filter bar */
+.blog-filter-bar { background:var(--bg-deep); border-bottom:1px solid var(--border); padding:14px 5%; position:sticky; top:68px; z-index:100; }
+.blog-filter-inner { max-width:1200px; margin:0 auto; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.bcat-btn { padding:7px 18px; border-radius:100px; border:1px solid var(--border); background:transparent; font-family:var(--font-mono); font-size:.65rem; font-weight:500; letter-spacing:.1em; text-transform:uppercase; color:var(--text-muted); cursor:none; transition:var(--transition); }
+.bcat-btn:hover  { border-color:var(--blue); color:var(--blue); }
+.bcat-btn.active { background:var(--blue); border-color:var(--blue); color:var(--white); }
+
+/* Featured section */
+.blog-featured-section { padding:72px 5% 0; background:var(--bg-void); }
+.blog-featured-inner   { max-width:1200px; margin:0 auto; }
+
+/* Newsletter bar */
+.blog-newsletter {
+  background:var(--bg-elevated); border:1px solid var(--border);
+  border-radius:var(--radius-lg); padding:28px 36px;
+  display:flex; align-items:center; gap:28px; margin-bottom:52px; flex-wrap:wrap;
+}
+.blog-newsletter-text h4 { font-family:var(--font-head); font-size:1.05rem; font-weight:800; color:var(--white); margin-bottom:4px; }
+.blog-newsletter-text p  { font-size:.82rem; color:var(--text-secondary); }
+
+/* Featured card */
+.blog-featured-card {
+  display:grid; grid-template-columns:1.2fr 1fr;
+  background:var(--bg-card); border:1px solid var(--border-card);
+  border-radius:var(--radius-xl); overflow:hidden;
+  transition:var(--transition); cursor:none; text-decoration:none;
+  box-shadow:var(--shadow-card); margin-bottom:72px;
+}
+.blog-featured-card:hover { border-color:var(--border-strong); box-shadow:var(--shadow-blue); transform:translateY(-4px); }
+.bfc-img {
+  min-height:420px; position:relative;
+  background:url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900&q=80') center/cover no-repeat;
+}
+.bfc-img::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg,rgba(5,5,8,.25),rgba(10,102,194,.12)); }
+.bfc-img::after  { content:''; position:absolute; inset:0; background:linear-gradient(to right,transparent 60%,var(--bg-card) 100%); }
+.bfc-badge { position:absolute; top:22px; left:22px; z-index:2; background:var(--orange); color:var(--white); font-family:var(--font-mono); font-size:.6rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; padding:5px 14px; border-radius:100px; }
+.bfc-body { padding:48px 44px; display:flex; flex-direction:column; justify-content:center; }
+.bfc-cat  { font-family:var(--font-mono); font-size:.65rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--blue); margin-bottom:14px; }
+.bfc-title  { font-family:var(--font-head); font-size:clamp(1.3rem,2.5vw,2rem); font-weight:800; color:var(--white); line-height:1.2; margin-bottom:14px; }
+.bfc-excerpt { font-size:.88rem; color:var(--text-secondary); line-height:1.8; margin-bottom:22px; }
+.bfc-meta { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:22px; }
+.bfc-author { display:flex; align-items:center; gap:8px; font-size:.82rem; color:var(--white); font-weight:600; }
+.bfc-author-dot { width:30px; height:30px; border-radius:50%; background:linear-gradient(135deg,var(--blue-deep),var(--blue)); display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-size:.72rem; font-weight:700; color:var(--white); }
+.bfc-date,.bfc-readtime { font-family:var(--font-mono); font-size:.68rem; color:var(--text-muted); }
+.bfc-sep { color:var(--text-faint); }
+
+/* Article cards grid */
+.blog-main { padding:0 5% 90px; background:var(--bg-void); }
+.blog-main-inner { max-width:1200px; margin:0 auto; }
+.blog-results-bar { display:flex; justify-content:space-between; align-items:center; margin-bottom:36px; flex-wrap:wrap; gap:14px; }
+.blog-count { font-family:var(--font-mono); font-size:.75rem; color:var(--text-muted); }
+.blog-count strong { color:var(--white); }
+.blog-sort { padding:9px 14px; background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-sm); font-family:var(--font-body); font-size:.82rem; color:var(--text-secondary); outline:none; cursor:none; }
+.articles-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.article-card {
+  background:var(--bg-card); border:1px solid var(--border-card);
+  border-radius:var(--radius-lg); overflow:hidden; transition:var(--transition);
+  display:flex; flex-direction:column;
+}
+.article-card:hover { border-color:var(--border-strong); transform:translateY(-7px); box-shadow:var(--shadow-blue); }
+.article-img { height:210px; overflow:hidden; position:relative; flex-shrink:0; }
+.article-img img { width:100%; height:100%; object-fit:cover; filter:brightness(.65) saturate(1.2); transition:transform .7s,filter .7s; }
+.article-card:hover .article-img img { transform:scale(1.06); filter:brightness(.8) saturate(1.3); }
+.article-cat-tag { position:absolute; top:12px; left:12px; font-family:var(--font-mono); font-size:.58rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; padding:4px 12px; border-radius:100px; backdrop-filter:blur(8px); }
+.tag-performance { background:rgba(10,102,194,.18); color:#4DB8FF; border:1px solid rgba(10,102,194,.3); }
+.tag-strategy    { background:rgba(244,162,97,.18); color:var(--orange-bright,#FFB87A); border:1px solid rgba(244,162,97,.3); }
+.tag-growth      { background:rgba(0,200,150,.15); color:#00E6AC; border:1px solid rgba(0,200,150,.25); }
+.tag-brand       { background:rgba(168,85,247,.15); color:#C084FC; border:1px solid rgba(168,85,247,.2); }
+.tag-ads         { background:rgba(251,191,36,.15); color:#FCD34D; border:1px solid rgba(251,191,36,.2); }
+.tag-psychology  { background:rgba(236,72,153,.15); color:#F472B6; border:1px solid rgba(236,72,153,.2); }
+.article-save-btn {
+  position:absolute; top:12px; right:12px; width:30px; height:30px;
+  border-radius:50%; background:rgba(5,5,8,.75); backdrop-filter:blur(8px);
+  border:1px solid var(--border); display:flex; align-items:center; justify-content:center;
+  font-size:.8rem; cursor:none; transition:var(--transition);
+}
+.article-save-btn:hover { background:var(--blue); border-color:var(--blue); }
+.article-body { padding:22px; flex:1; display:flex; flex-direction:column; }
+.article-meta { display:flex; align-items:center; gap:7px; margin-bottom:10px; }
+.article-meta-date,.article-meta-readtime { font-family:var(--font-mono); font-size:.62rem; color:var(--text-muted); }
+.article-meta-dot { width:3px; height:3px; border-radius:50%; background:var(--text-faint); }
+.article-title   { font-family:var(--font-head); font-size:1rem; font-weight:800; color:var(--white); line-height:1.35; margin-bottom:10px; flex:1; }
+.article-excerpt { font-size:.8rem; color:var(--text-secondary); line-height:1.7; margin-bottom:16px; }
+.article-footer { display:flex; justify-content:space-between; align-items:center; padding-top:14px; border-top:1px solid var(--border-card); }
+.article-author { display:flex; align-items:center; gap:8px; }
+.article-author-dot { width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-size:.6rem; font-weight:700; color:var(--white); flex-shrink:0; }
+.article-author-name { font-family:var(--font-mono); font-size:.65rem; color:var(--text-secondary); font-weight:500; }
+.article-read-btn { font-family:var(--font-mono); font-size:.65rem; font-weight:700; color:var(--blue); letter-spacing:.06em; text-transform:uppercase; display:flex; align-items:center; gap:4px; text-decoration:none; transition:gap .2s; }
+.article-card:hover .article-read-btn { gap:8px; }
+
+/* Trending + Sidebar */
+.blog-trending { padding:80px 5%; background:var(--bg-deep); }
+.blog-trending-inner { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:2fr 1fr; gap:52px; align-items:start; }
+.trending-list { display:flex; flex-direction:column; gap:0; margin-top:36px; }
+.trending-item { display:flex; gap:18px; padding:18px 0; border-bottom:1px solid var(--border); transition:var(--transition); cursor:none; }
+.trending-item:hover { padding-left:8px; }
+.trending-item:last-child { border-bottom:none; }
+.trending-num { font-family:var(--font-display); font-size:2.2rem; color:rgba(10,102,194,0.07); line-height:1; flex-shrink:0; min-width:38px; transition:color .3s; letter-spacing:.04em; }
+.trending-item:hover .trending-num { color:var(--blue); }
+.trending-cat   { font-family:var(--font-mono); font-size:.6rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--blue); margin-bottom:5px; }
+.trending-title { font-family:var(--font-head); font-size:.98rem; font-weight:700; color:var(--white); line-height:1.35; margin-bottom:5px; }
+.trending-meta  { font-family:var(--font-mono); font-size:.6rem; color:var(--text-muted); letter-spacing:.06em; }
+
+/* Sidebar */
+.blog-sidebar { display:flex; flex-direction:column; gap:20px; }
+.sidebar-widget { background:var(--bg-card); border:1px solid var(--border-card); border-radius:var(--radius-lg); padding:24px; }
+.sidebar-widget h4 { font-family:var(--font-mono); font-size:.65rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--white); margin-bottom:18px; padding-bottom:12px; border-bottom:1px solid var(--border); }
+.sidebar-tags { display:flex; flex-wrap:wrap; gap:7px; }
+.sidebar-tag { padding:5px 13px; border-radius:100px; border:1px solid var(--border); font-family:var(--font-mono); font-size:.6rem; color:var(--text-muted); cursor:none; transition:var(--transition); letter-spacing:.06em; }
+.sidebar-tag:hover { border-color:var(--blue); color:var(--blue); }
+.sidebar-recent { display:flex; flex-direction:column; gap:14px; }
+.sidebar-recent-item { display:flex; gap:10px; cursor:none; transition:var(--transition); }
+.sidebar-recent-item:hover { padding-left:4px; }
+.sidebar-recent-img { width:50px; height:50px; border-radius:var(--radius-sm); object-fit:cover; flex-shrink:0; filter:brightness(.7); }
+.sidebar-recent-title { font-family:var(--font-head); font-size:.82rem; font-weight:700; color:var(--white); line-height:1.35; margin-bottom:3px; }
+.sidebar-recent-date  { font-family:var(--font-mono); font-size:.62rem; color:var(--text-muted); }
+.sidebar-cta-widget { background:linear-gradient(135deg,var(--bg-elevated),var(--bg-card)); border:1px solid var(--border-strong); border-radius:var(--radius-lg); padding:24px; text-align:center; }
+.sidebar-cta-widget p { font-size:.82rem; color:var(--text-secondary); margin-bottom:18px; line-height:1.65; }
+
+/* Topics section */
+.blog-topics { padding:80px 5%; background:var(--bg-void); }
+.blog-topics-inner { max-width:1200px; margin:0 auto; }
+.topics-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:12px; margin-top:44px; }
+.topic-pill {
+  background:var(--bg-card); border:1px solid var(--border-card);
+  border-radius:var(--radius); padding:22px 14px; text-align:center;
+  cursor:none; transition:var(--transition);
+}
+.topic-pill:hover { border-color:var(--blue); background:var(--bg-elevated); transform:translateY(-4px); }
+.topic-pill.active { background:var(--blue-subtle); border-color:var(--blue); }
+.topic-icon  { font-size:1.4rem; margin-bottom:7px; }
+.topic-name  { font-family:var(--font-head); font-size:.82rem; font-weight:800; color:var(--white); margin-bottom:3px; }
+.topic-count { font-family:var(--font-mono); font-size:.6rem; color:var(--text-muted); letter-spacing:.1em; }
+
+/* No results */
+#blogNoResults { display:none; grid-column:1/-1; text-align:center; padding:72px 20px; }
+#blogNoResults .nr-icon  { font-size:3rem; margin-bottom:14px; opacity:.3; }
+#blogNoResults h3 { font-family:var(--font-head); font-size:1.3rem; color:var(--white); margin-bottom:6px; }
+#blogNoResults p  { font-size:.85rem; color:var(--text-muted); }
+
+@media(max-width:1100px){
+  .blog-featured-card  { grid-template-columns:1fr; }
+  .bfc-img             { min-height:260px; }
+  .bfc-img::after      { background:linear-gradient(to top,var(--bg-card) 0%,transparent 60%); }
+  .articles-grid       { grid-template-columns:repeat(2,1fr); }
+  .blog-trending-inner { grid-template-columns:1fr; }
+  .blog-sidebar        { display:none; }
+  .topics-grid         { grid-template-columns:repeat(3,1fr); }
+}
+@media(max-width:768px){
+  .blog-newsletter     { flex-direction:column; gap:18px; padding:22px 24px; }
+  .blog-nl-form        { width:100%; max-width:100%; }
+  .blog-stats-inner    { justify-content:center; }
+}
+@media(max-width:640px){
+  .articles-grid       { grid-template-columns:1fr; }
+  .topics-grid         { grid-template-columns:repeat(2,1fr); }
+  .bfc-body            { padding:24px 20px; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+<div id="progress-bar"></div>
+
+<div id="loader">
+  <div class="loader-logo">Ad<span>Scale</span></div>
+  <div class="loader-sub">Performance Marketing Agency</div>
+  <div class="loader-bar-track"><div class="loader-bar"></div></div>
+</div>
+
+<!-- ═══════ NAVBAR ═══════ -->
+<div id="navbar-container"></div>
+
+<!-- ═══════ PAGE HERO ═══════ -->
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="section-label reveal">Growth Intelligence</div>
+    <h1 class="reveal reveal-delay-1">
+      Insights That Build<br>Better Campaigns &amp;<br><span class="gradient-text">Sharper Marketers.</span>
+    </h1>
+    <p class="reveal reveal-delay-2">No fluff. No recycled tips. Every article on the AdScale blog is written by practitioners who run real campaigns — sharing frameworks, data, and strategic thinking that actually moves the needle.</p>
+    <div class="reveal reveal-delay-3" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:2rem;">
+      <a href="#featured" class="lb lb-orange">
+        <div class="lb-shine"></div>
+        <span class="lb-text">Read Latest Articles <span class="arrow">→</span></span>
+      </a>
+      <a href="contact.html" class="lb">
+        <div class="lb-shine"></div>
+        <span class="lb-text">Get Free Audit</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ BLOG STATS ═══════ -->
+<div class="blog-stats">
+  <div class="blog-stats-inner">
+    <div class="blog-stat reveal">
+      <div class="blog-stat-num"><span class="counter" data-target="40" data-suffix="+">0+</span></div>
+      <div class="blog-stat-label">Articles Published</div>
+    </div>
+    <div class="blog-stat reveal reveal-delay-1">
+      <div class="blog-stat-num"><span class="counter" data-target="6" data-suffix="">0</span></div>
+      <div class="blog-stat-label">Core Topic Areas</div>
+    </div>
+    <div class="blog-stat reveal reveal-delay-2">
+      <div class="blog-stat-num">2/wk</div>
+      <div class="blog-stat-label">New Articles</div>
+    </div>
+    <div class="blog-stat reveal reveal-delay-3">
+      <div class="blog-stat-num"><span class="counter" data-target="5000" data-suffix="+">0+</span></div>
+      <div class="blog-stat-label">Monthly Readers</div>
+    </div>
+    <div class="reveal reveal-delay-4">
+      <div class="blog-nl-form">
+        <input type="email" class="blog-nl-input" placeholder="Get weekly insights →" id="heroNewsletterEmail">
+        <button class="blog-nl-btn" onclick="subscribeNewsletter()">Subscribe</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ FILTER BAR ═══════ -->
+<div class="blog-filter-bar">
+  <div class="blog-filter-inner">
+    <button class="bcat-btn active" onclick="filterBlog('all',this)">All Topics</button>
+    <button class="bcat-btn" onclick="filterBlog('performance',this)">📊 Performance</button>
+    <button class="bcat-btn" onclick="filterBlog('strategy',this)">🎯 Strategy</button>
+    <button class="bcat-btn" onclick="filterBlog('growth',this)">📈 Growth</button>
+    <button class="bcat-btn" onclick="filterBlog('brand',this)">🏆 Brand</button>
+    <button class="bcat-btn" onclick="filterBlog('ads',this)">📱 Ads</button>
+    <button class="bcat-btn" onclick="filterBlog('psychology',this)">🧠 Psychology</button>
+  </div>
+</div>
+
+<!-- ═══════ FEATURED ARTICLE ═══════ -->
+<section class="blog-featured-section" id="featured">
+  <div class="blog-featured-inner">
+
+    <!-- Newsletter bar -->
+    <div class="blog-newsletter reveal">
+      <div class="blog-newsletter-text">
+        <h4>📬 AdScale Weekly Intelligence</h4>
+        <p>Marketing insights, campaign breakdowns, and growth strategies — every Monday morning.</p>
+      </div>
+      <div class="blog-nl-form">
+        <input type="email" class="blog-nl-input" placeholder="your@email.com" id="newsletterEmail">
+        <button class="blog-nl-btn" onclick="subscribeNewsletter()">Subscribe Free →</button>
+      </div>
+    </div>
+
+    <!-- Featured card -->
+    <a href="#" class="blog-featured-card reveal">
+      <div class="bfc-img">
+        <div class="bfc-badge">⭐ Featured Article</div>
+      </div>
+      <div class="bfc-body">
+        <div class="bfc-cat">Performance Marketing · Deep Dive</div>
+        <div class="bfc-title">Why 94% of Indian Businesses Are Wasting Their Ad Budget — and the 6-Step System to Fix It</div>
+        <div class="bfc-excerpt">Most businesses spend more time debating their logo colors than studying their audience's psychology. This is why they lose. In this article, we break down the exact diagnosis framework AdScale uses on every new client — and how to apply it yourself.</div>
+        <div class="bfc-meta">
+          <div class="bfc-author">
+            <div class="bfc-author-dot">DY</div>
+            Divyank Yadav
+          </div>
+          <span class="bfc-sep">·</span>
+          <span class="bfc-date">May 14, 2025</span>
+          <span class="bfc-sep">·</span>
+          <span class="bfc-readtime">⏱ 12 min read</span>
+        </div>
+        <div class="lb lb-orange" style="width:fit-content;">
+          <div class="lb-shine"></div>
+          <span class="lb-text">Read Full Article <span class="arrow">→</span></span>
+        </div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- ═══════ ARTICLES GRID ═══════ -->
+<section class="blog-main">
+  <div class="blog-main-inner">
+    <div class="blog-results-bar">
+      <div class="blog-count">Showing <strong id="articleCount">9</strong> articles</div>
+      <select class="blog-sort" onchange="sortArticles(this.value)">
+        <option value="newest">Newest First</option>
+        <option value="popular">Most Popular</option>
+        <option value="quickread">Quickest Read</option>
+      </select>
+    </div>
+
+    <div class="articles-grid" id="articlesGrid">
+
+      <!-- ARTICLE 1 -->
+      <div class="article-card reveal" data-cat="performance" data-date="20250514" data-views="4800" data-readtime="12">
+        <div class="article-img">
+          <img data-src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=75" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Ad Budget" loading="lazy">
+          <span class="article-cat-tag tag-performance">Performance</span>
+          <button class="article-save-btn" onclick="this.textContent='🔐'">🔖</button>
+        </div>
+        <div class="article-body">
+          <div class="article-meta">
+            <span class="article-meta-date">May 14, 2025</span>
+            <span class="article-meta-dot"></span>
+            <span class="article-meta-readtime">12 min read</span>
+          </div>
+          <div class="article-title">Why 94% of Indian Businesses Are Wasting Their Ad Budget — and the 6-Step Fix</div>
+          <div class="article-excerpt">The diagnosis framework we use on every new client. Identify exactly where your budget is leaking before spending another rupee.</div>
+          <div class="article-footer">
+            <div class="article-author">
+              <div class="article-author-dot" style="background:linear-gradient(135deg,var(--blue-deep),var(--blue))">DY</div>
+              <span class="article-author-name">Divyank Yadav</span>
+            </div>
+            <a href="#" class="article-read-btn">Read <span>→</span></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ARTICLE 2 -->
+      <div class="article-card reveal reveal-delay-1" data-cat="ads" data-date="20250508" data-views="3900" data-readtime="8">
+        <div class="article-img">
+          <img data-src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=600&q=75" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Meta Ads 2025" loading="lazy">
+          <span class="article-cat-tag tag-ads">Meta Ads</span>
+          <button class="article-save-btn" onclick="this.textContent='🔐'">🔖</button>
+        </div>
+        <div class="article-body">
+          <div class="article-meta">
+            <span class="article-meta-date">May 8, 2025</span>
+            <span class="article-meta-dot"></span>
+            <span class="article-meta-readtime">8 min read</span>
+          </div>
+          <div class="article-title">Meta Ads in 2025: What's Working, What's Dead, and What's Coming Next</div>
+          <div class="article-excerpt">The algorithm has changed. Broad targeting is winning. Here's what our campaigns are showing right now — and how to adapt your Meta strategy immediately.</div>
+          <div class="article-footer">
+            <div class="article-author">
+              <div class="article-author-dot" style="background:linear-gradient(135deg,#7C3AED,#C4B5FD)">PG</div>
+              <span class="article-author-name">Priya Gupta</span>
+            </div>
+            <a href="#" class="article-read-btn">Read <span>→</span></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ARTICLE 3 -->
+      <div class="article-card reveal reveal-delay-2" data-cat="psychology" data-date="20250502" data-views="5200" data-readtime="10">
+        <div class="article-img">
+          <img data-src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=600&q=75" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Psychology" loading="lazy">
+          <span class="article-cat-tag tag-psychology">Psychology</span>
+          <button class="article-save-btn" onclick="this.textContent='🔐'">🔖</button>
+        </div>
+        <div class="article-body">
+          <div class="article-meta">
+            <span class="article-meta-date">May 2, 2025</span>
+            <span class="article-meta-dot"></span>
+            <span class="article-meta-readtime">10 min read</span>
+          </div>
+          <div class="article-title">The 7 Psychological Triggers That Make Ad Creatives Impossible to Ignore</div>
+          <div class="article-excerpt">Curiosity gaps, social proof anchoring, pattern interrupts — the behavioral science behind every high-performing ad we've ever built.</div>
+          <div class="article-footer">
+            <div class="article-author">
+              <div class="article-author-dot" style="background:linear-gradient(135deg,var(--blue-deep),var(--blue))">DY</div>
+              <span class="article-author-name">Divyank Yadav</span>
+            </div>
+            <a href="#" class="article-read-btn">Read <span>→</span></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ARTICLE 4 -->
+      <div class="article-card reveal" data-cat="growth" data-date="20250425" data-views="3200" data-readtime="7">
+        <div class="article-img">
+          <img data-src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=75" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="ROAS Framework" loading="lazy">
+          <span class="article-cat-tag tag-growth">Growth</span>
+          <button class="article-save-btn" onclick="this.textContent='🔐'">🔖</button>
+        </div>
+        <div class="article-body">
+          <div class="article-meta">
+            <span class="article-meta-date">Apr 25, 2025</span>
+            <span class="article-meta-dot"></span>
+            <span class="article-meta-readtime">7 min read</span>
+          </div>
+          <div class="article-title">How to Build a 4x ROAS Campaign from Scratch: A Step-by-Step Framework</div>
+          <div class="article-excerpt">The exact 8-step process we used to take a healthcare brand from ₹480 CPL to ₹18 CPL — documented so you can replicate it.</div>
+          <div class="article-footer">
+            <div class="article-author">
+              <div class="article-author-dot" style="background:linear-gradient(135deg,var(--blue-deep),var(--blue))">DY</div>
+              <span class="article-author-name">Divyank Yadav</span>
+            </div>
+            <a href="#" class="article-read-btn">Read <span>→</span></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ARTICLE 5 -->
+      <div class="article-card reveal reveal-delay-1" data-cat="ads" data-date="20250418" data-views="2900" data-readtime="6">
+        <div class="article-img">
+          <img data-src="https://images.unsplash.com/photo-1563986768609-322da13575f3?w=600&q=75" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Google Ads Quality Score" loading="lazy">
+          <span class="article-cat-tag tag-ads">Google Ads</span>
+          <button class="article-save-btn" onclick="this.textContent='🔐'">🔖</button>
+        </div>
+        <div class="article-body">
+          <div class="article-meta">
+            <span class="article-meta-date">Apr 18, 2025</span>
+            <span class="article-meta-dot"></span>
+            <span class="article-meta-readtime">6 min read</span>
+          </div>
+          <div class="article-title">Google Ads Quality Score: The Hidden Metric Costing You 40% More Per Click</div>
+          <div class="article-excerpt">Most advertisers ignore Quality Score and overpay massively. Here's how to optimize it systematically and cut your CPC by up to 40% without reducing reach.</div>
+          <div class="article-footer">
+            <div class="article-author">
+              <div class="article-author-dot" style="background:linear-gradient(135deg,#7C3AED,#C4B5FD)">PG</div>
+              <span class="article-author-name">Priya Gupta</span>
+            </div>
+            <a href="#" class="article-read-btn">Read <span>→</span></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ARTICLE 6 -->
+      <div class="article-card reveal reveal-delay-2" data-cat="strategy" data-date="20250410" data-views="4100" data-readtime="9">
+        <div class="article-img">
+          <img data-src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=600&q=75" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Hook Formula" loading="lazy">
+          <span class="article-cat-tag tag-strategy">Strategy</span>
+          <button class="article-save-btn" onclick="this.textContent='🔐'">🔖</button>
+        </div>
+        <div class="article-body">
+          <div class="article-meta">
+            <span class="article-meta-date">Apr 10, 2025</span>
+            <span class="article-meta-dot"></span>
+            <span class="article-meta-readtime">9 min read</span>
+          </div>
+          <div class="article-title">The Hook Formula: 15 Opening Lines That Stop the Scroll Every Single Time</div>
+          <div class="article-excerpt">Your first 3 seconds determine everything. These 15 hook formulas are drawn from our top-performing creatives across 50+ campaigns and 10 different industries.</div>
+          <div class="article-footer">
+            <div class="article-author">
+              <div class="article-author-dot" style="background:linear-gradient(135deg,#F97316,#FB923C)">RS</div>
+              <span class="article-author-name">Rahul Sharma</span>
+            </div>
+            <a href="#" class="article-read-btn">Read <span>→</span></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ARTICLE 7 -->
+      <div class="article-card reveal" data-cat="brand" data-date="20250403" data-views="3500" data-readtime="8">
+        <div class="article-img">
+          <img data-src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&q=75" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Brand Positioning" loading="lazy">
+          <span class="article-cat-tag tag-brand">Brand</span>
+          <button class="article-save-btn" onclick="this.textContent='🔐'">🔖</button>
+        </div>
+        <div class="article-body">
+          <div class="article-meta">
+            <span class="article-meta-date">Apr 3, 2025</span>
+            <span class="article-meta-dot"></span>
+            <span class="article-meta-readtime">8 min read</span>
+          </div>
+          <div class="article-title">Why Your Brand Positioning Is the Most Important Marketing Investment You'll Ever Make</div>
+          <div class="article-excerpt">Before you spend on ads, you need to answer one question precisely: what is the one thing you want to be known for in your market? This article shows you how.</div>
+          <div class="article-footer">
+            <div class="article-author">
+              <div class="article-author-dot" style="background:linear-gradient(135deg,#EC4899,#FBCFE8)">AS</div>
+              <span class="article-author-name">Ananya Singh</span>
+            </div>
+            <a href="#" class="article-read-btn">Read <span>→</span></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ARTICLE 8 -->
+      <div class="article-card reveal reveal-delay-1" data-cat="performance" data-date="20250326" data-views="2700" data-readtime="5">
+        <div class="article-img">
+          <img data-src="https://images.unsplash.com/photo-1559526324-4b87b5e36e44?w=600&q=75" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Retargeting" loading="lazy">
+          <span class="article-cat-tag tag-performance">Performance</span>
+          <button class="article-save-btn" onclick="this.textContent='🔐'">🔖</button>
+        </div>
+        <div class="article-body">
+          <div class="article-meta">
+            <span class="article-meta-date">Mar 26, 2025</span>
+            <span class="article-meta-dot"></span>
+            <span class="article-meta-readtime">5 min read</span>
+          </div>
+          <div class="article-title">The 3-Stage Retargeting Sequence That Turns Window-Shoppers Into Buyers</div>
+          <div class="article-excerpt">Video viewers → product visitors → cart abandoners — with escalating urgency messaging at each stage. The retargeting system we build for every D2C client.</div>
+          <div class="article-footer">
+            <div class="article-author">
+              <div class="article-author-dot" style="background:linear-gradient(135deg,#7C3AED,#C4B5FD)">PG</div>
+              <span class="article-author-name">Priya Gupta</span>
+            </div>
+            <a href="#" class="article-read-btn">Read <span>→</span></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ARTICLE 9 -->
+      <div class="article-card reveal reveal-delay-2" data-cat="growth" data-date="20250318" data-views="4600" data-readtime="11">
+        <div class="article-img">
+          <img data-src="https://images.unsplash.com/photo-1579621970795-87facc2f976d?w=600&q=75" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Tier 2 India" loading="lazy">
+          <span class="article-cat-tag tag-growth">Growth</span>
+          <button class="article-save-btn" onclick="this.textContent='🔐'">🔖</button>
+        </div>
+        <div class="article-body">
+          <div class="article-meta">
+            <span class="article-meta-date">Mar 18, 2025</span>
+            <span class="article-meta-dot"></span>
+            <span class="article-meta-readtime">11 min read</span>
+          </div>
+          <div class="article-title">Marketing to Tier 2 and Tier 3 India: The Rules Are Completely Different</div>
+          <div class="article-excerpt">The language, trust triggers, and decision patterns of non-metro Indian audiences are unique. Here's the framework we use to build campaigns that resonate outside the metro bubble.</div>
+          <div class="article-footer">
+            <div class="article-author">
+              <div class="article-author-dot" style="background:linear-gradient(135deg,var(--blue-deep),var(--blue))">DY</div>
+              <span class="article-author-name">Divyank Yadav</span>
+            </div>
+            <a href="#" class="article-read-btn">Read <span>→</span></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- No results -->
+      <div id="blogNoResults">
+        <div class="nr-icon">📭</div>
+        <h3>No Articles Found</h3>
+        <p>Try a different category filter.</p>
+      </div>
+
+    </div><!-- /articlesGrid -->
+
+    <div style="text-align:center;margin-top:44px;">
+      <button class="lb" onclick="showToastMsg()">
+        <div class="lb-shine"></div>
+        <span class="lb-text">Load More Articles</span>
+      </button>
+      <p style="margin-top:12px;font-family:var(--font-mono);font-size:.68rem;color:var(--text-muted);">Showing 9 of 40+ expert articles</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ TRENDING + SIDEBAR ═══════ -->
+<section class="blog-trending">
+  <div class="blog-trending-inner">
+    <div class="reveal">
+      <div class="section-label">Most Read</div>
+      <h2>Trending <span class="gradient-text">Articles</span></h2>
+      <div class="trending-list">
+        <div class="trending-item">
+          <div class="trending-num">01</div>
+          <div>
+            <div class="trending-cat">Psychology</div>
+            <div class="trending-title">The 7 Psychological Triggers That Make Ad Creatives Impossible to Ignore</div>
+            <div class="trending-meta">May 2, 2025 · 10 min read · 5,200 views</div>
+          </div>
+        </div>
+        <div class="trending-item">
+          <div class="trending-num">02</div>
+          <div>
+            <div class="trending-cat">Growth</div>
+            <div class="trending-title">Marketing to Tier 2 and Tier 3 India: The Rules Are Completely Different</div>
+            <div class="trending-meta">Mar 18, 2025 · 11 min read · 4,600 views</div>
+          </div>
+        </div>
+        <div class="trending-item">
+          <div class="trending-num">03</div>
+          <div>
+            <div class="trending-cat">Performance</div>
+            <div class="trending-title">Why 94% of Indian Businesses Are Wasting Their Ad Budget</div>
+            <div class="trending-meta">May 14, 2025 · 12 min read · 4,800 views</div>
+          </div>
+        </div>
+        <div class="trending-item">
+          <div class="trending-num">04</div>
+          <div>
+            <div class="trending-cat">Strategy</div>
+            <div class="trending-title">The Hook Formula: 15 Opening Lines That Stop the Scroll</div>
+            <div class="trending-meta">Apr 10, 2025 · 9 min read · 4,100 views</div>
+          </div>
+        </div>
+        <div class="trending-item">
+          <div class="trending-num">05</div>
+          <div>
+            <div class="trending-cat">Meta Ads</div>
+            <div class="trending-title">Meta Ads in 2025: What's Working, What's Dead, What's Coming</div>
+            <div class="trending-meta">May 8, 2025 · 8 min read · 3,900 views</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="blog-sidebar reveal reveal-delay-2">
+      <div class="sidebar-widget">
+        <h4>Popular Tags</h4>
+        <div class="sidebar-tags">
+          <span class="sidebar-tag">ROAS</span>
+          <span class="sidebar-tag">Meta Ads</span>
+          <span class="sidebar-tag">Google Ads</span>
+          <span class="sidebar-tag">CPL</span>
+          <span class="sidebar-tag">Psychology</span>
+          <span class="sidebar-tag">Hooks</span>
+          <span class="sidebar-tag">D2C</span>
+          <span class="sidebar-tag">Real Estate</span>
+          <span class="sidebar-tag">Healthcare</span>
+          <span class="sidebar-tag">India 2025</span>
+          <span class="sidebar-tag">Retargeting</span>
+          <span class="sidebar-tag">Brand</span>
+        </div>
+      </div>
+      <div class="sidebar-widget">
+        <h4>Recently Published</h4>
+        <div class="sidebar-recent">
+          <div class="sidebar-recent-item">
+            <img class="sidebar-recent-img" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=120&q=60" alt="">
+            <div><div class="sidebar-recent-title">Why 94% Are Wasting Ad Budget</div><div class="sidebar-recent-date">May 14, 2025</div></div>
+          </div>
+          <div class="sidebar-recent-item">
+            <img class="sidebar-recent-img" src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=120&q=60" alt="">
+            <div><div class="sidebar-recent-title">Meta Ads in 2025: What's Working</div><div class="sidebar-recent-date">May 8, 2025</div></div>
+          </div>
+          <div class="sidebar-recent-item">
+            <img class="sidebar-recent-img" src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=120&q=60" alt="">
+            <div><div class="sidebar-recent-title">7 Psychological Ad Triggers</div><div class="sidebar-recent-date">May 2, 2025</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="sidebar-cta-widget">
+        <h4 style="color:var(--white);border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:18px;font-family:var(--font-mono);font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;">Free Marketing Audit</h4>
+        <p>Let AdScale review your campaigns and show you exactly what's costing you money — free, no obligation.</p>
+        <a href="contact.html" class="lb lb-orange" style="width:100%;justify-content:center;margin-top:.5rem;">
+          <div class="lb-shine"></div>
+          <span class="lb-text">Book Free Audit <span class="arrow">→</span></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ TOPICS ═══════ -->
+<section class="blog-topics">
+  <div class="blog-topics-inner">
+    <div class="reveal text-center">
+      <div class="section-label" style="justify-content:center;">Browse by Topic</div>
+      <h2>What Are You<br>Looking to <span class="gradient-text">Learn Today?</span></h2>
+    </div>
+    <div class="topics-grid">
+      <div class="topic-pill reveal active" onclick="filterBlog('performance', document.querySelectorAll('.bcat-btn')[1])">
+        <div class="topic-icon">📊</div>
+        <div class="topic-name">Performance</div>
+        <div class="topic-count">14 articles</div>
+      </div>
+      <div class="topic-pill reveal reveal-delay-1" onclick="filterBlog('strategy', document.querySelectorAll('.bcat-btn')[2])">
+        <div class="topic-icon">🎯</div>
+        <div class="topic-name">Strategy</div>
+        <div class="topic-count">10 articles</div>
+      </div>
+      <div class="topic-pill reveal reveal-delay-2" onclick="filterBlog('growth', document.querySelectorAll('.bcat-btn')[3])">
+        <div class="topic-icon">📈</div>
+        <div class="topic-name">Growth</div>
+        <div class="topic-count">8 articles</div>
+      </div>
+      <div class="topic-pill reveal reveal-delay-3" onclick="filterBlog('brand', document.querySelectorAll('.bcat-btn')[4])">
+        <div class="topic-icon">🏆</div>
+        <div class="topic-name">Brand</div>
+        <div class="topic-count">6 articles</div>
+      </div>
+      <div class="topic-pill reveal reveal-delay-4" onclick="filterBlog('ads', document.querySelectorAll('.bcat-btn')[5])">
+        <div class="topic-icon">📱</div>
+        <div class="topic-name">Ads</div>
+        <div class="topic-count">9 articles</div>
+      </div>
+      <div class="topic-pill reveal reveal-delay-5" onclick="filterBlog('psychology', document.querySelectorAll('.bcat-btn')[6])">
+        <div class="topic-icon">🧠</div>
+        <div class="topic-name">Psychology</div>
+        <div class="topic-count">5 articles</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CTA ═══════ -->
+<section class="cta-section cta-section-dark">
+  <div class="cta-inner reveal">
+    <div class="section-label" style="justify-content:center;">From Reading to Revenue</div>
+    <h2>Ready to Apply This<br>to <span class="gradient-text">Your Business?</span></h2>
+    <p>Reading the playbook is step one. Executing it with precision is step two. Let AdScale handle step two — with a free audit of your current campaigns.</p>
+    <div class="cta-actions">
+      <a href="contact.html" class="lb lb-orange">
+        <div class="lb-shine"></div>
+        <span class="lb-text">Book Free Strategy Call <span class="arrow">→</span></span>
+      </a>
+      <a href="case-studies.html" class="lb">
+        <div class="lb-shine"></div>
+        <span class="lb-text">See What We've Done</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+ <div id="footer"></div>
+
+<!-- Scroll Top -->
+<button id="scroll-top-lb" class="lb lb-circle"
+  style="background:#060C14;"
+  onclick="window.scrollTo({top:0,behavior:'smooth'})"
+  title="Back to top">
+  <div class="lb-shine"></div>
+  <span class="lb-text">↑</span>
+</button>
+
+<script src="js/main.js" defer></script>
+<script>
+function filterBlog(cat, btn) {
+  document.querySelectorAll('.bcat-btn').forEach(b => b.classList.remove('active'));
+  if (btn && btn.classList) btn.classList.add('active');
+  const cards = document.querySelectorAll('#articlesGrid .article-card');
+  let visible = 0;
+  cards.forEach(card => {
+    const show = cat === 'all' || card.dataset.cat === cat;
+    card.style.display = show ? '' : 'none';
+    if (show) visible++;
+  });
+  document.getElementById('articleCount').textContent = visible;
+  const nr = document.getElementById('blogNoResults');
+  if (nr) nr.style.display = visible === 0 ? 'block' : 'none';
+}
+
+function sortArticles(val) {
+  const grid  = document.getElementById('articlesGrid');
+  const cards = Array.from(grid.querySelectorAll('.article-card[data-date]'));
+  cards.sort((a, b) => {
+    if (val === 'popular')   return +b.dataset.views    - +a.dataset.views;
+    if (val === 'quickread') return +a.dataset.readtime - +b.dataset.readtime;
+    return +b.dataset.date - +a.dataset.date;
+  });
+  cards.forEach(c => grid.appendChild(c));
+}
+
+function subscribeNewsletter() {
+  const inputs = [document.getElementById('heroNewsletterEmail'), document.getElementById('newsletterEmail')];
+  const email = inputs.find(i => i && i.value.trim())?.value?.trim();
+  if (!email || !email.includes('@')) { alert('Please enter a valid email address.'); return; }
+  alert('🎉 You\'re in!\n\nWelcome to AdScale Weekly Intelligence.\nYour first edition lands this Monday morning.');
+  inputs.forEach(i => { if (i) i.value = ''; });
+}
+
+function showToastMsg() {
+  alert('More articles published every week. Subscribe to our newsletter to get them first!');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AdScale Media — Lucknow's premier performance marketing agency. We blend behavioral psychology with paid growth to build campaigns that convert hard.">
+<meta name="keywords" content="performance marketing agency lucknow, meta ads, google ads, D2C marketing, brand building, lead generation">
+<title>AdScale Media | Performance Marketing Agency — Lucknow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<style>
+/* ── INDEX-SPECIFIC STYLES ── */
+
+/* Hero 3D card */
+.hero-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 5%;
+  padding-top: 68px;
+}
+.hero-3d-card {
+  background: rgba(13,21,37,0.85);
+  border: 1px solid rgba(10,102,194,0.25);
+  border-radius: 20px;
+  padding: 28px;
+  backdrop-filter: blur(20px);
+  transform: perspective(1000px) rotateX(4deg) rotateY(-10deg);
+  transition: transform 0.15s linear;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(10,102,194,0.12);
+  position: relative; z-index: 2;
+}
+.h3d-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 20px;
+}
+.h3d-title { font-family: var(--font-mono); font-size: .72rem; color: var(--text-muted); letter-spacing: .12em; text-transform: uppercase; }
+.h3d-status { display: flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: .65rem; color: var(--green); }
+.h3d-status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: warpPulse 1.4s ease-in-out infinite; }
+.h3d-metric { margin-bottom: 20px; }
+.h3d-metric-label { font-family: var(--font-mono); font-size: .65rem; color: var(--text-muted); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 4px; }
+.h3d-metric-value { font-family: var(--font-display); font-size: 2.4rem; color: var(--white); line-height: 1; letter-spacing: .04em; }
+.h3d-metric-change { font-size: .78rem; color: var(--green); margin-top: 4px; }
+.h3d-chart { display: flex; align-items: flex-end; gap: 5px; height: 80px; margin-bottom: 18px; }
+.h3d-bar {
+  flex: 1; background: linear-gradient(180deg, var(--blue) 0%, rgba(10,102,194,0.3) 100%);
+  border-radius: 3px 3px 0 0; transition: height .6s cubic-bezier(.25,.46,.45,.94);
+  min-width: 0;
+}
+.h3d-bar.active { background: linear-gradient(180deg, var(--green) 0%, rgba(0,200,150,0.3) 100%); }
+.h3d-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.h3d-tag {
+  font-family: var(--font-mono); font-size: .62rem; color: var(--blue);
+  background: var(--blue-subtle); border: 1px solid var(--border);
+  padding: .2rem .6rem; border-radius: 4px; letter-spacing: .06em;
+}
+.h3d-tag.orange { color: var(--orange); background: var(--orange-subtle); border-color: rgba(244,162,97,.18); }
+
+/* Hero float badges */
+.hero-float-badge {
+  position: absolute; background: rgba(13,21,37,0.92);
+  border: 1px solid var(--border-card); border-radius: 12px;
+  padding: 12px 16px; backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-card); z-index: 3;
+  animation: floatBob 5s ease-in-out infinite;
+}
+.hero-float-badge-1 { top: 10%; left: -8%; animation-delay: 0s; }
+.hero-float-badge-2 { bottom: 10%; right: -6%; animation-delay: -2.5s; }
+.hfb-icon  { font-size: 1.1rem; margin-bottom: 3px; }
+.hfb-val   { font-family: var(--font-display); font-size: 1.3rem; color: var(--white); line-height: 1; }
+.hfb-label { font-family: var(--font-mono); font-size: .6rem; color: var(--text-muted); letter-spacing: .1em; text-transform: uppercase; margin-top: 2px; }
+
+/* Why Us Section */
+.whyus-section { padding: 100px 5%; background: var(--bg-deep); }
+.whyus-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.whyus-big-stat { font-family: var(--font-display); font-size: clamp(5rem, 12vw, 10rem); line-height: .9; letter-spacing: .02em; }
+.whyus-features { display: flex; flex-direction: column; gap: 20px; margin-top: 32px; }
+.whyus-feature { display: flex; gap: 16px; align-items: flex-start; padding: 18px; background: var(--bg-card); border: 1px solid var(--border-card); border-radius: var(--radius); transition: var(--transition); }
+.whyus-feature:hover { border-color: var(--border-strong); transform: translateX(4px); }
+.wf-icon  { font-size: 1.4rem; flex-shrink: 0; width: 42px; text-align: center; }
+.wf-title { font-family: var(--font-head); font-size: .95rem; font-weight: 800; color: var(--white); margin-bottom: 4px; }
+.wf-desc  { font-size: .82rem; color: var(--text-muted); line-height: 1.65; }
+.whyus-list { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
+.whyus-list-item { display: flex; align-items: flex-start; gap: 12px; font-size: .9rem; color: var(--text-secondary); line-height: 1.6; }
+.whyus-list-icon { color: var(--blue); font-weight: 700; flex-shrink: 0; margin-top: 2px; }
+
+/* Case card specific styles */
+.cases-section { padding: 100px 5%; background: var(--bg-void); }
+.cases-inner   { max-width: 1200px; margin: 0 auto; }
+.section-header-flex { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px; }
+.section-header { margin-bottom: 52px; }
+.case-card-img { height: 200px; overflow: hidden; position: relative; background: var(--bg-elevated); }
+.case-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--transition); }
+.case-card:hover .case-card-img img { transform: scale(1.05); }
+.case-card-industry { position: absolute; top: 14px; left: 14px; font-family: var(--font-mono); font-size: .62rem; color: var(--white); background: rgba(10,102,194,.8); backdrop-filter: blur(8px); padding: .22rem .7rem; border-radius: 100px; letter-spacing: .1em; text-transform: uppercase; }
+.case-card-body { padding: 24px; }
+.case-client { font-family: var(--font-mono); font-size: .62rem; color: var(--blue); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 8px; }
+.case-title  { font-family: var(--font-head); font-size: 1rem; font-weight: 800; color: var(--white); line-height: 1.3; margin-bottom: 16px; }
+.case-metrics { display: flex; gap: 20px; margin-bottom: 18px; }
+.case-metric-val   { font-family: var(--font-display); font-size: 1.4rem; color: var(--blue); line-height: 1; }
+.case-metric-label { font-family: var(--font-mono); font-size: .6rem; color: var(--text-muted); letter-spacing: .08em; text-transform: uppercase; margin-top: 2px; }
+.case-read { font-family: var(--font-mono); font-size: .72rem; color: var(--blue); letter-spacing: .08em; transition: color .2s; display: inline-flex; align-items: center; gap: 4px; }
+.case-read:hover { color: var(--green); }
+
+/* Process section */
+.process-preview { padding: 100px 5%; background: var(--bg-deep); }
+.process-preview-inner { max-width: 1200px; margin: 0 auto; }
+.process-num  { font-family: var(--font-display); font-size: 3.5rem; color: rgba(10,102,194,.08); line-height: 1; display: block; margin-bottom: -8px; }
+.process-icon { font-size: 2rem; margin-bottom: 14px; }
+.process-title{ font-family: var(--font-head); font-size: 1.05rem; font-weight: 800; color: var(--white); margin-bottom: 8px; }
+.process-desc { font-size: .84rem; color: var(--text-muted); line-height: 1.7; }
+.process-step { padding: 28px; background: var(--bg-card); border: 1px solid var(--border-card); border-radius: var(--radius-lg); transition: var(--transition); position: relative; overflow: hidden; }
+.process-step::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--blue), var(--green)); transform: scaleX(0); transform-origin: left; transition: transform .4s; }
+.process-step:hover { border-color: var(--border-strong); transform: translateY(-4px); box-shadow: var(--shadow-blue); }
+.process-step:hover::before { transform: scaleX(1); }
+
+/* Testimonials section */
+.testimonials-section { padding: 100px 5%; background: var(--bg-void); }
+.testimonials-inner   { max-width: 1200px; margin: 0 auto; }
+.testimonials-carousel { overflow: hidden; }
+.testimonials-track   { display: flex; gap: 24px; transition: transform .5s cubic-bezier(.25,.46,.45,.94); }
+
+/* Responsive index extras */
+@media(max-width:1100px) {
+  .hero-layout { grid-template-columns: 1fr; gap: 48px; }
+  .hero-visual  { display: none; }
+  .whyus-inner  { grid-template-columns: 1fr; }
+  .whyus-big-stat { font-size: 5rem; }
+}
+@media(max-width:768px) {
+  .hero-layout { padding-top: 68px; }
+  .hero-float-badge { display: none; }
+}
+@media(max-width:640px) {
+  .section-header-flex { flex-direction: column; align-items: flex-start; }
+  .case-metrics { gap: 14px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── CURSOR ── -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- ── PROGRESS BAR ── -->
+<div id="progress-bar"></div>
+
+<!-- ── LOADER ── -->
+<div id="loader">
+  <div class="loader-logo">Ad<span>Scale</span></div>
+  <div class="loader-sub">Performance Marketing Agency</div>
+  <div class="loader-bar-track"><div class="loader-bar"></div></div>
+</div>
+
+<!-- ═══════ NAVBAR ═══════ -->
+<div id="navbar-container"></div>
+
+<!-- ═══════ HERO ═══════ -->
+<section id="hero">
+  <canvas id="warp-canvas"></canvas>
+  <div class="hero-overlay"></div>
+  <div class="hero-orb-1"></div>
+  <div class="hero-orb-2"></div>
+
+  <!-- Two-column layout -->
+  <div class="hero-layout">
+    <!-- Left: Text -->
+    <div class="hero-text" style="position:relative;z-index:2;padding-top:3rem;">
+      <div class="hero-eyebrow">Lucknow's #1 Performance Marketing Agency</div>
+      <h1 class="hero-headline">
+        SCALE YOUR<br>BRAND WITH<br>
+        <span class="accent">PRECISION</span><br>
+        <span class="accent-orange">& PSYCHOLOGY</span>
+      </h1>
+      <p class="hero-sub">
+        AdScale Media blends behavioral psychology with data-driven paid growth to build campaigns that stop the scroll, build trust, and convert hard — for D2C brands, real estate, and growth-stage businesses.
+      </p>
+      <div class="hero-actions">
+        <a href="contact.html" class="lb lb-orange">
+          <div class="lb-shine"></div>
+          <span class="lb-text">Get Free Strategy Call <span class="arrow">→</span></span>
+        </a>
+        <a href="case-studies.html" class="lb">
+          <div class="lb-shine"></div>
+          <span class="lb-text">View Our Work</span>
+        </a>
+      </div>
+      <!-- Mini stats below CTA -->
+      <div style="display:flex;gap:2rem;margin-top:2.5rem;flex-wrap:wrap;opacity:0;animation:heroFadeUp .9s 1.1s forwards;">
+        <div>
+          <div style="font-family:var(--font-display);font-size:1.6rem;color:var(--blue);letter-spacing:.04em;"><span class="counter" data-target="50" data-suffix="+">0+</span></div>
+          <div style="font-family:var(--font-mono);font-size:.6rem;color:var(--text-muted);letter-spacing:.12em;text-transform:uppercase;">Active Clients</div>
+        </div>
+        <div>
+          <div style="font-family:var(--font-display);font-size:1.6rem;color:var(--orange);letter-spacing:.04em;"><span class="counter" data-target="4" data-suffix=".2x">0</span></div>
+          <div style="font-family:var(--font-mono);font-size:.6rem;color:var(--text-muted);letter-spacing:.12em;text-transform:uppercase;">Average ROAS</div>
+        </div>
+        <div>
+          <div style="font-family:var(--font-display);font-size:1.6rem;color:var(--green);letter-spacing:.04em;"><span class="counter" data-target="10" data-suffix="+">0+</span></div>
+          <div style="font-family:var(--font-mono);font-size:.6rem;color:var(--text-muted);letter-spacing:.12em;text-transform:uppercase;">Industries Served</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: 3D Dashboard Card -->
+    <div class="hero-visual" style="position:relative;z-index:2;padding-top:3rem;">
+      <div class="hero-3d-card">
+        <div class="h3d-header">
+          <div class="h3d-title">Campaign Dashboard</div>
+          <div class="h3d-status"><div class="h3d-status-dot"></div>Live</div>
+        </div>
+        <div class="h3d-metric">
+          <div class="h3d-metric-label">Total Revenue Generated</div>
+          <div class="h3d-metric-value">₹<span class="counter" data-target="42" data-suffix="">0</span>.6L</div>
+          <div class="h3d-metric-change">↑ 34.2% vs last month</div>
+        </div>
+        <div class="h3d-chart">
+          <div class="h3d-bar" style="height:40%"></div>
+          <div class="h3d-bar" style="height:65%"></div>
+          <div class="h3d-bar" style="height:45%"></div>
+          <div class="h3d-bar active" style="height:80%"></div>
+          <div class="h3d-bar" style="height:60%"></div>
+          <div class="h3d-bar" style="height:90%"></div>
+          <div class="h3d-bar" style="height:70%"></div>
+          <div class="h3d-bar active" style="height:100%"></div>
+          <div class="h3d-bar" style="height:82%"></div>
+          <div class="h3d-bar" style="height:95%"></div>
+        </div>
+        <div class="h3d-tags">
+          <span class="h3d-tag">Meta Ads</span>
+          <span class="h3d-tag">Google Ads</span>
+          <span class="h3d-tag orange">ROAS 4.2x</span>
+          <span class="h3d-tag">Funnel</span>
+        </div>
+      </div>
+      <!-- Floating badges -->
+      <div class="hero-float-badge hero-float-badge-1">
+        <div class="hfb-icon">🚀</div>
+        <div class="hfb-val">4.2x</div>
+        <div class="hfb-label">ROAS Delivered</div>
+      </div>
+      <div class="hero-float-badge hero-float-badge-2">
+        <div class="hfb-icon">📍</div>
+        <div class="hfb-val">Lucknow</div>
+        <div class="hfb-label">Based · India-Wide</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll hint -->
+  <div class="hero-hint-scroll">
+    <p>Scroll</p>
+    <div class="hero-hint-icon">↓</div>
+  </div>
+
+  <!-- Warp speed hint -->
+  <div class="hero-warp-hint">
+    <div class="hero-warp-dot">⚡</div>
+    <p>Press & Hold to Warp Speed</p>
+  </div>
+</section>
+
+<!-- ═══════ TICKER ═══════ -->
+<div class="ticker-wrap" id="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item"><span class="ticker-dot"></span>Performance Marketing</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Meta Ads</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Google Ads</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Behavioral Psychology</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>D2C Growth</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Real Estate Branding</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Lead Generation</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Content Strategy</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Conversion Optimization</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Brand Building</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Growth Consulting</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Creative Strategy</span>
+  </div>
+</div>
+
+<!-- ═══════ STATS BAR ═══════ -->
+<section class="stats-section">
+  <div class="stats-inner">
+    <div class="stat-item reveal">
+      <div class="stat-val gradient-text"><span class="counter" data-target="50" data-suffix="+">0+</span></div>
+      <div class="stat-label">Brands Scaled</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-1">
+      <div class="stat-val gradient-text-orange"><span class="counter" data-target="4" data-suffix=".2x">0</span></div>
+      <div class="stat-label">Average ROAS</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-2">
+      <div class="stat-val gradient-text"><span class="counter" data-target="360" data-suffix="°">0°</span></div>
+      <div class="stat-label">Marketing Coverage</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-3">
+      <div class="stat-val gradient-text-orange">2025</div>
+      <div class="stat-label">Founded — Lucknow</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CLIENTS MARQUEE ═══════ -->
+<section class="clients-section">
+  <div class="clients-label">Trusted by growing brands across India</div>
+  <div class="clients-track-wrap">
+    <div class="clients-track">
+      <div class="client-pill"><div class="client-pill-dot"></div>Kanayaa Skin Clinic</div>
+      <div class="client-pill"><div class="client-pill-dot"></div>Kanak Group</div>
+      <div class="client-pill"><div class="client-pill-dot"></div>24Roxx Marketing</div>
+      <div class="client-pill"><div class="client-pill-dot"></div>Jindal Property Solution</div>
+      <div class="client-pill"><div class="client-pill-dot"></div>Barks &amp; Tails</div>
+      <div class="client-pill"><div class="client-pill-dot"></div>Property Junction</div>
+      <div class="client-pill"><div class="client-pill-dot"></div>Trendy Talks</div>
+      <div class="client-pill"><div class="client-pill-dot"></div>Artificial Jewellery</div>
+      <div class="client-pill"><div class="client-pill-dot"></div>D2C Brands</div>
+      <div class="client-pill"><div class="client-pill-dot"></div>Real Estate Operators</div>
+      <div class="client-pill"><div class="client-pill-dot"></div>NGOs</div>
+      <div class="client-pill"><div class="client-pill-dot"></div>Personal Brands</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ ABOUT SNIPPET ═══════ -->
+<section class="about-snippet">
+  <div class="about-snippet-inner">
+    <!-- Left: Code block visual -->
+    <div class="about-visual reveal-left">
+      <div class="about-code-block">
+        <div class="code-line"><span class="code-key">const</span> adScale = {</div>
+        <div class="code-line" style="padding-left:20px"><span class="code-key">founded</span>: <span class="code-num">2025</span>,</div>
+        <div class="code-line" style="padding-left:20px"><span class="code-key">location</span>: <span class="code-str">"Lucknow, UP, India"</span>,</div>
+        <div class="code-line" style="padding-left:20px"><span class="code-key">focus</span>: [</div>
+        <div class="code-line" style="padding-left:40px"><span class="code-str">"Performance Marketing"</span>,</div>
+        <div class="code-line" style="padding-left:40px"><span class="code-str">"Behavioral Psychology"</span>,</div>
+        <div class="code-line" style="padding-left:40px"><span class="code-str">"Paid Growth Systems"</span></div>
+        <div class="code-line" style="padding-left:20px">],</div>
+        <div class="code-line" style="padding-left:20px"><span class="code-key">avgROAS</span>: <span class="code-num">4.2</span>,</div>
+        <div class="code-line" style="padding-left:20px"><span class="code-key">clients</span>: <span class="code-num">50</span>,</div>
+        <div class="code-line" style="padding-left:20px"><span class="code-key">gstin</span>: <span class="code-str">"09GYAPD4822F1ZN"</span>,</div>
+        <div class="code-line" style="padding-left:20px"><span class="code-key">philosophy</span>: <span class="code-str">"Psychology-first"</span></div>
+        <div class="code-line">}</div>
+        <div class="code-line" style="margin-top:10px"><span class="code-comment">// Every rupee should come back multiplied.</span></div>
+      </div>
+      <div class="about-float-stat about-float-1">
+        <div class="afs-val text-blue">₹300Cr+</div>
+        <div class="afs-label">Ad Spend Managed</div>
+      </div>
+      <div class="about-float-stat about-float-2">
+        <div class="afs-val text-orange">360°</div>
+        <div class="afs-label">Marketing Coverage</div>
+      </div>
+    </div>
+
+    <!-- Right: Text -->
+    <div class="about-snippet-text reveal-right">
+      <div class="section-label">Who We Are</div>
+      <h2>Built for Results.<br><span class="gradient-text">Designed to Scale.</span></h2>
+      <p>AdScale Media is a performance marketing and behavioral psychology agency headquartered in Lucknow, Uttar Pradesh. We work with D2C brands, real estate personal brands, NGOs, and growth-stage businesses that need sharper conversion systems.</p>
+      <p>We don't just run ads — we build growth engines. Every campaign is backed by audience psychology, creative intelligence, and data-driven iteration that delivers measurable, repeatable returns.</p>
+      <div class="founder-callout">
+        <div class="founder-avatar">DY</div>
+        <div>
+          <div class="founder-quote">"Every rupee spent on marketing should come back multiplied. That's not a tagline — it's the standard we hold every campaign to."</div>
+          <div class="founder-name">Divyank Yadav — Founder &amp; CEO · +91 7388509954</div>
+        </div>
+      </div>
+      <div style="margin-top:2rem;">
+        <a href="about.html" class="lb lb-green">
+          <div class="lb-shine"></div>
+          <span class="lb-text">Our Full Story <span class="arrow">→</span></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ SERVICES ═══════ -->
+<section class="services-section">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="section-header">
+      <div class="section-header-flex">
+        <div class="reveal">
+          <div class="section-label">What We Do</div>
+          <h2>Services That <span class="gradient-text">Drive</span><br>Real Revenue</h2>
+        </div>
+        <a href="services.html" class="lb lb-sm reveal reveal-delay-2">
+          <div class="lb-shine"></div>
+          <span class="lb-text">Explore All Services <span class="arrow">→</span></span>
+        </a>
+      </div>
+      <p class="mt-16 reveal" style="max-width:560px;">Six interconnected growth systems working together to build, scale, and sustain your brand's market position.</p>
+    </div>
+    <div class="services-grid">
+
+      <!--Meta Ads Management-->
+      <div class="service-card reveal">
+        <div class="sc-num">01</div>
+        <div class="sc-icon">Ads</div>
+        <div class="sc-title">Meta Ads Management</div>
+        <p class="sc-desc">Run high-converting Meta ad campaigns focused on lead generation, sales, and measurable ROI. From creatives to scaling, everything is optimized for performance and cost efficiency.</p>
+        <div class="sc-tags"><span class="sc-tag">Meta Ads</span><span class="sc-tag">Funnels</span><span class="sc-tag">ROI Tracking</span></div>
+      </div>
+
+      <!--Video Editing-->
+      <div class="service-card reveal reveal-delay-1">
+        <div class="sc-num">02</div>
+        <div class="sc-icon">Copy</div>
+        <div class="sc-title">Video Editing</div>
+        <p class="sc-desc">Scroll-stopping video edits designed for reels, ads, and content that actually converts. We focus on hooks, retention, pacing, and storytelling to turn views into actions.</p>
+        <div class="sc-tags"><span class="sc-tag">REELS EDITING</span><span class="sc-tag">HOOK OPTIMIZATION</span><span class="sc-tag">RETENTION</span></div>
+      </div>
+
+      <!--Graphic Designing-->
+      <div class="service-card reveal reveal-delay-2">
+        <div class="sc-num">03</div>
+        <div class="sc-icon">Brand</div>
+        <div class="sc-title">Graphic Designing</div>
+        <p class="sc-desc">Visually powerful creatives that build brand authority and increase engagement. From ad creatives to social media posts, everything is designed to capture attention and drive results.</p>
+        <div class="sc-tags"><span class="sc-tag">SOCIAL CREATIVES</span><span class="sc-tag">AD DESIGNS</span><span class="sc-tag">BRAND VISUALS</span></div>
+      </div>
+
+      <!--SEO Services-->
+      <div class="service-card reveal">
+        <div class="sc-num">04</div>
+        <div class="sc-icon">Mind</div>
+        <div class="sc-title">SEO Services</div>
+        <p class="sc-desc">Data-driven SEO strategies to improve search rankings, increase organic traffic, and generate consistent inbound leads for long-term growth.</p>
+        <div class="sc-tags"><span class="sc-tag">ON-PAGE SEO</span><span class="sc-tag">KEYWORD STRATEGY</span><span class="sc-tag">ORGANIC GROWTH</span></div>
+      </div>
+
+      <!--Social Media Management-->
+      <div class="service-card reveal reveal-delay-1">
+        <div class="sc-num">05</div>
+        <div class="sc-icon">Social</div>
+        <div class="sc-title">Social Media Management</div>
+        <p class="sc-desc">End-to-end planning, design coordination, publishing, and reporting across Instagram, Facebook, LinkedIn, and YouTube.</p>
+        <div class="sc-tags"><span class="sc-tag">Planning</span><span class="sc-tag">Publishing</span><span class="sc-tag">Reports</span></div>
+      </div>
+
+      <!--Growth Consulting-->
+      <div class="service-card reveal reveal-delay-2">
+        <div class="sc-num">06</div>
+        <div class="sc-icon">Grow</div>
+        <div class="sc-title">Growth Consulting</div>
+        <p class="sc-desc">Audits, competitor breakdowns, launch plans, and expansion strategy for brands that want a clearer scale roadmap.</p>
+        <div class="sc-tags"><span class="sc-tag">Audit</span><span class="sc-tag">GTM</span><span class="sc-tag">Scale</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CASE STUDIES PREVIEW ═══════ -->
+<section class="cases-section">
+  <div class="cases-inner">
+    <div class="section-header-flex section-header reveal">
+      <div>
+        <div class="section-label">Proven Results</div>
+        <h2>Real Campaigns.<br><span class="gradient-text-orange">Real Growth.</span></h2>
+      </div>
+      <a href="case-studies.html" class="lb lb-sm reveal reveal-delay-2">
+        <div class="lb-shine"></div>
+        <span class="lb-text">All Case Studies <span class="arrow">→</span></span>
+      </a>
+    </div>
+    <div class="cases-grid">
+      <div class="case-card reveal">
+        <div class="case-card-img">
+          <img data-src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600&q=80" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Kanayaa Skin Clinic" loading="lazy">
+          <div class="case-card-industry">Healthcare / Clinic</div>
+        </div>
+        <div class="case-card-body">
+          <div class="case-client">Kanayaa Skin Clinic</div>
+          <div class="case-title">340% Increase in Premium Treatment Leads in 60 Days</div>
+          <div class="case-metrics">
+            <div><div class="case-metric-val">340%</div><div class="case-metric-label">Lead Growth</div></div>
+            <div><div class="case-metric-val">₹18</div><div class="case-metric-label">Cost Per Lead</div></div>
+            <div><div class="case-metric-val">4.1x</div><div class="case-metric-label">ROAS</div></div>
+          </div>
+          <a href="case-studies.html" class="case-read">Read Case Study →</a>
+        </div>
+      </div>
+      <div class="case-card reveal reveal-delay-1">
+        <div class="case-card-img">
+          <img data-src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&q=80" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Kanak Group" loading="lazy">
+          <div class="case-card-industry">Real Estate</div>
+        </div>
+        <div class="case-card-body">
+          <div class="case-client">Kanak Group</div>
+          <div class="case-title">Premium Property Brand Built From Scratch — 5x Qualified Leads</div>
+          <div class="case-metrics">
+            <div><div class="case-metric-val">5x</div><div class="case-metric-label">Qualified Leads</div></div>
+            <div><div class="case-metric-val">₹42</div><div class="case-metric-label">Cost Per Lead</div></div>
+            <div><div class="case-metric-val">3.8x</div><div class="case-metric-label">ROAS</div></div>
+          </div>
+          <a href="case-studies.html" class="case-read">Read Case Study →</a>
+        </div>
+      </div>
+      <div class="case-card reveal reveal-delay-2">
+        <div class="case-card-img">
+          <img data-src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=600&q=80" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="D2C Brand" loading="lazy">
+          <div class="case-card-industry">D2C / E-commerce</div>
+        </div>
+        <div class="case-card-body">
+          <div class="case-client">Artificial Jewellery Brand</div>
+          <div class="case-title">Premium Visual Strategy Drives 280% Revenue Growth in Q1</div>
+          <div class="case-metrics">
+            <div><div class="case-metric-val">280%</div><div class="case-metric-label">Revenue Growth</div></div>
+            <div><div class="case-metric-val">₹9</div><div class="case-metric-label">Cost Per Click</div></div>
+            <div><div class="case-metric-val">5.2x</div><div class="case-metric-label">ROAS</div></div>
+          </div>
+          <a href="case-studies.html" class="case-read">Read Case Study →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ RESULTS ═══════ -->
+<section class="results-section">
+  <div class="results-inner">
+    <div class="results-text reveal-left">
+      <div class="section-label">Our Impact</div>
+      <h2>Numbers That<br><span class="gradient-text">Speak Louder</span><br>Than Promises</h2>
+      <p>Every metric below is pulled from real client campaigns. We don't show hypothetical projections — we show what actually happened when brands trusted AdScale with their growth.</p>
+      <div style="margin-top:2rem;">
+        <a href="case-studies.html" class="lb lb-orange">
+          <div class="lb-shine"></div>
+          <span class="lb-text">See Full Case Studies <span class="arrow">→</span></span>
+        </a>
+      </div>
+    </div>
+    <div class="results-grid-inner reveal-right">
+      <div class="result-box">
+        <div class="rb-icon">🚀</div>
+        <div class="rb-val"><span class="counter" data-target="4" data-suffix=".2x">0</span></div>
+        <div class="rb-label">Average ROAS</div>
+      </div>
+      <div class="result-box orange">
+        <div class="rb-icon">📉</div>
+        <div class="rb-val"><span class="counter" data-target="60" data-suffix="%">0%</span></div>
+        <div class="rb-label">Avg CPL Reduction</div>
+      </div>
+      <div class="result-box orange">
+        <div class="rb-icon">📊</div>
+        <div class="rb-val"><span class="counter" data-target="300" data-suffix="%">0%</span></div>
+        <div class="rb-label">Avg Lead Growth</div>
+      </div>
+      <div class="result-box green">
+        <div class="rb-icon">⚡</div>
+        <div class="rb-val"><span class="counter" data-target="48" data-suffix="hr">0hr</span></div>
+        <div class="rb-label">Campaign Launch Time</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ PROCESS ═══════ -->
+<section class="process-preview">
+  <div class="process-preview-inner">
+    <div class="section-header" style="margin-bottom:52px;">
+      <div class="reveal">
+        <div class="section-label">How We Operate</div>
+        <h2>A Modern Process Built<br>for <span class="gradient-text">Speed &amp; Scale</span></h2>
+      </div>
+      <p class="mt-16 reveal" style="max-width:520px;">No bloated agency timelines. No confusion. A proven 4-step system that moves fast and delivers results.</p>
+    </div>
+    <div class="process-steps" style="grid-template-columns:repeat(4,1fr);">
+      <div class="process-step reveal">
+        <span class="process-num">01</span>
+        <div class="process-icon">🔍</div>
+        <div class="process-title">Audit &amp; Diagnose</div>
+        <div class="process-desc">We examine message-market fit, offer clarity, creative quality, and platform-specific weakness before touching the budget.</div>
+      </div>
+      <div class="process-step reveal reveal-delay-1">
+        <span class="process-num">02</span>
+        <div class="process-icon">🏗</div>
+        <div class="process-title">Build the System</div>
+        <div class="process-desc">Ad angles, page structure, hooks, audience mapping, and reporting layers organized into one unified growth engine.</div>
+      </div>
+      <div class="process-step reveal reveal-delay-2">
+        <span class="process-num">03</span>
+        <div class="process-icon">🚀</div>
+        <div class="process-title">Launch with Intent</div>
+        <div class="process-desc">Controlled variations to identify what attracts attention, builds trust, and gets action — fast.</div>
+      </div>
+      <div class="process-step reveal reveal-delay-3">
+        <span class="process-num">04</span>
+        <div class="process-icon">📈</div>
+        <div class="process-title">Scale What Wins</div>
+        <div class="process-desc">Winning creatives get amplified. Weak paths get cut early. Every rupee protected and optimized for maximum efficiency.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ WHY US ═══════ -->
+<section class="whyus-section">
+  <div class="whyus-inner">
+    <div class="whyus-visual reveal-left">
+      <div class="whyus-big-stat">
+        <span class="gradient-text">4.2</span><span style="color:var(--orange);font-size:.6em">x</span>
+      </div>
+      <p style="font-family:var(--font-mono);font-size:.68rem;color:var(--text-muted);margin-top:8px;letter-spacing:.12em;text-transform:uppercase;">Average ROAS — all client campaigns 2025</p>
+      <div class="whyus-features">
+        <div class="whyus-feature">
+          <div class="wf-icon">🧠</div>
+          <div>
+            <div class="wf-title">Psychology-First Approach</div>
+            <div class="wf-desc">Every message is built on consumer behavior principles — curiosity, authority, and social proof woven into every touchpoint.</div>
+          </div>
+        </div>
+        <div class="whyus-feature">
+          <div class="wf-icon">⚡</div>
+          <div>
+            <div class="wf-title">Fast Iteration Cycles</div>
+            <div class="wf-desc">We test, learn, and adapt in real-time. No waiting weeks for results — our systems are built for speed.</div>
+          </div>
+        </div>
+        <div class="whyus-feature">
+          <div class="wf-icon">🇮🇳</div>
+          <div>
+            <div class="wf-title">Indian Market Expertise</div>
+            <div class="wf-desc">Built for Tier 1, 2, and 3 attention behavior. We understand how Indian audiences think, scroll, and buy.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="whyus-text reveal-right">
+      <div class="section-label">Why AdScale</div>
+      <h2>We're Not Just<br>Another Agency.<br><span class="gradient-text">We're Your Growth Partner.</span></h2>
+      <p>Most agencies sell you a service. We sell you an outcome. Every decision is filtered through one question: does this move the needle for your business?</p>
+      <div class="whyus-list">
+        <div class="whyus-list-item"><div class="whyus-list-icon">→</div>No vanity metrics — every report shows real revenue impact</div>
+        <div class="whyus-list-item"><div class="whyus-list-icon">→</div>Direct access to strategy team, not just an account manager</div>
+        <div class="whyus-list-item"><div class="whyus-list-icon">→</div>Creative + media buying under one roof — no silos</div>
+        <div class="whyus-list-item"><div class="whyus-list-icon">→</div>Behavioral psychology embedded in every campaign layer</div>
+        <div class="whyus-list-item"><div class="whyus-list-icon">→</div>Transparent reporting with weekly growth calls</div>
+        <div class="whyus-list-item"><div class="whyus-list-icon">→</div>Lucknow-based with nationwide execution capability</div>
+      </div>
+      <div style="margin-top:2.5rem;display:flex;gap:1rem;flex-wrap:wrap;">
+        <a href="about.html" class="lb lb-orange">
+          <div class="lb-shine"></div>
+          <span class="lb-text">Meet Our Team <span class="arrow">→</span></span>
+        </a>
+        <a href="contact.html" class="lb">
+          <div class="lb-shine"></div>
+          <span class="lb-text">Book a Call</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ TESTIMONIALS ═══════ -->
+<section class="testimonials-section">
+  <div class="testimonials-inner">
+    <div class="testimonials-header-flex reveal">
+      <div>
+        <div class="section-label">Client Love</div>
+        <h2>What Our Clients<br><span class="gradient-text">Actually Say</span></h2>
+      </div>
+      <a href="case-studies.html" class="lb lb-sm">
+        <div class="lb-shine"></div>
+        <span class="lb-text">See Full Results <span class="arrow">→</span></span>
+      </a>
+    </div>
+    <div class="testimonials-carousel">
+      <div class="testimonials-track" id="testimonialTrack">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">AdScale completely transformed how we generate leads. Our cost per patient dropped from ₹480 to just ₹18 — and the quality of leads is 10x better. Divyank's team understands the psychology behind healthcare marketing like no one else.</p>
+          <div class="testimonial-author">
+            <div class="t-avatar">KS</div>
+            <div><div class="t-name">Dr. Kritika S.</div><div class="t-role">Kanayaa Skin Clinic · Lucknow</div></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">We were struggling to differentiate our real estate brand from dozens of competitors. AdScale built us a positioning that instantly communicated premium authority. Our qualified leads went up 5x within 90 days.</p>
+          <div class="testimonial-author">
+            <div class="t-avatar">RK</div>
+            <div><div class="t-name">Rohit K.</div><div class="t-role">Kanak Group · Real Estate</div></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">I was skeptical about hiring an agency — I'd been burned before. But AdScale is different. They showed me data from week one and kept improving every single week. Our D2C jewellery brand grew 280% in one quarter.</p>
+          <div class="testimonial-author">
+            <div class="t-avatar">PM</div>
+            <div><div class="t-name">Priya M.</div><div class="t-role">Artificial Jewellery Brand · D2C</div></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">The content hooks and ad creatives AdScale built for us were unmatched. We started getting organic shares on our paid ads — that's how good the content quality was. Highly recommend for any brand serious about growth.</p>
+          <div class="testimonial-author">
+            <div class="t-avatar">AT</div>
+            <div><div class="t-name">Arjun T.</div><div class="t-role">Trendy Talks · Media Brand</div></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">AdScale understands NGO marketing uniquely well. They helped us tell our story in a way that drove real donations — not just likes. Our fundraising campaign exceeded targets by 3x. Incredible team.</p>
+          <div class="testimonial-author">
+            <div class="t-avatar">BT</div>
+            <div><div class="t-name">Samira L.</div><div class="t-role">Barks &amp; Tails · NGO</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="t-controls">
+      <button class="t-btn" onclick="prevT()">←</button>
+      <button class="t-btn" onclick="nextT()">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FINAL CTA ═══════ -->
+<section class="final-cta">
+  <div class="final-cta-inner">
+    <div class="section-label reveal" style="justify-content:center;">Ready to Scale?</div>
+    <h2 class="reveal reveal-delay-1">
+      Stop Losing Money<br>on Ads That<br><span class="gradient-text">Don't Convert.</span>
+    </h2>
+    <p class="reveal reveal-delay-2">
+      Book a free 30-minute strategy call. We'll audit your current marketing, identify the biggest growth levers, and show you exactly what AdScale would do differently.
+    </p>
+    <div class="cta-actions reveal reveal-delay-3">
+      <a href="contact.html" class="lb lb-orange">
+        <div class="lb-shine"></div>
+        <span class="lb-text">Book Free Strategy Call <span class="arrow">→</span></span>
+      </a>
+      <a href="https://wa.me/917388509954" target="_blank" class="lb lb-green">
+        <div class="lb-shine"></div>
+        <span class="lb-text">💬 WhatsApp Us</span>
+      </a>
+    </div>
+    <div class="cta-grid reveal reveal-delay-4">
+      <div class="cta-feature">
+        <div class="cta-feature-icon">🔍</div>
+        <div class="cta-feature-text">Free Marketing Audit Included</div>
+      </div>
+      <div class="cta-feature">
+        <div class="cta-feature-icon">⚡</div>
+        <div class="cta-feature-text">Strategy Ready in 24 Hours</div>
+      </div>
+      <div class="cta-feature">
+        <div class="cta-feature-icon">🤝</div>
+        <div class="cta-feature-text">No Lock-in Contracts</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+ <div id="footer"></div>
+
+
+<!-- Scroll Top -->
+<button id="scroll-top-lb" class="lb lb-circle"
+  style="background:#060C14;"
+  onclick="window.scrollTo({top:0,behavior:'smooth'})"
+  title="Back to top">
+  <div class="lb-shine"></div>
+  <span class="lb-text">↑</span>
+</button>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>
